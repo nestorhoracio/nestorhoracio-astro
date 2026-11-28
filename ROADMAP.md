@@ -2,7 +2,7 @@
 
 ## Estado actual (2026-11-25, sesión 21)
 
-**La imagen OG (`og-default.png`) ya tiene el tagline con tiendas online** (ver changelog). Falta el push, el deploy y, después, el `PURGE` y la verificación en producción.
+**La imagen OG (`og-default.png`) ya tiene el tagline con tiendas online** (ver changelog). Publicada (commit `72d1bc0`, deploy OK) y verificada en producción: mismo SHA-256 que el archivo local. El `PURGE` de la imagen respondió 501 y no hizo falta (ver CLAUDE.md → "Deploy real a HostGator").
 
 ## Estado anterior (2026-11-25, sesión 20)
 
@@ -55,8 +55,6 @@ El detalle de la etapa "sitio construido y deployado" (scaffold, diseño portado
 **Pendiente activo #1: cerrar lo del servicio de tiendas online (sesión 20).** Sin constancia de que ya esté hecho:
 1. Revisar el home en producción, incluido el botón "Consultame por WhatsApp" de la tarjeta de tiendas (`PURGE` si la caché muestra la versión vieja).
 2. Pedir la reindexación en Search Console por el título nuevo (lo hace el usuario).
-3. Tras el deploy de la imagen OG nueva (sesión 21): `PURGE` de `/images/og/og-default.png` y comprobar que producción sirve el archivo nuevo.
-
 **El frente del mail del formulario está cerrado.** Resumen del 2026-08-22 (sesión 12):
 - Formulario de contacto migrado de `mail()` nativo a la API de Resend — confirmado funcionando en producción real (mensaje de prueba desde `/contacto/` llegó a la bandeja de entrada de `nesthora@gmail.com`, no a spam).
 - SPF duplicado en `nestorhoracio.com.` (hallazgo de paso en el Zone Editor, candidato a causa real de que Gmail descartara el mail original) — limpiado y confirmado por consulta DNS directa (`nslookup` contra 8.8.8.8): un solo registro SPF, ya propagado.
