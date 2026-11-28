@@ -1,6 +1,10 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-11-25, sesión 21)
+## Estado actual (2026-11-28, sesión 22)
+
+**Número de WhatsApp cambiado a 099 474 094** (`wa.me/59899474094`) en todo el sitio; el anterior ya no se usa (ver changelog).
+
+## Estado anterior (2026-11-25, sesión 21)
 
 **La imagen OG (`og-default.png`) ya tiene el tagline con tiendas online** (ver changelog). Publicada (commit `72d1bc0`, deploy OK) y verificada en producción: mismo SHA-256 que el archivo local. El `PURGE` de la imagen respondió 501 y no hizo falta (ver CLAUDE.md → "Deploy real a HostGator").
 
@@ -55,6 +59,7 @@ El detalle de la etapa "sitio construido y deployado" (scaffold, diseño portado
 **Pendiente activo #1: cerrar lo del servicio de tiendas online (sesión 20).** Sin constancia de que ya esté hecho:
 1. Revisar el home en producción, incluido el botón "Consultame por WhatsApp" de la tarjeta de tiendas (`PURGE` si la caché muestra la versión vieja).
 2. Pedir la reindexación en Search Console por el título nuevo (lo hace el usuario).
+
 **El frente del mail del formulario está cerrado.** Resumen del 2026-08-22 (sesión 12):
 - Formulario de contacto migrado de `mail()` nativo a la API de Resend — confirmado funcionando en producción real (mensaje de prueba desde `/contacto/` llegó a la bandeja de entrada de `nesthora@gmail.com`, no a spam).
 - SPF duplicado en `nestorhoracio.com.` (hallazgo de paso en el Zone Editor, candidato a causa real de que Gmail descartara el mail original) — limpiado y confirmado por consulta DNS directa (`nslookup` contra 8.8.8.8): un solo registro SPF, ya propagado.
@@ -72,6 +77,10 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2026-11-28 (sesión 22) — Número de WhatsApp nuevo: 099 474 094
+- Reemplazados todos los enlaces `wa.me` de `src/` (footer, home, contacto, Política de Privacidad y los CTA de 4 posts) y la referencia en `CLAUDE.md`. El número anterior ya no se usa, por decisión del usuario. Las entradas viejas del changelog conservan el número de ese momento.
+- Build local desde `F:` verificado: ningún enlace al número anterior en el HTML/JS generado.
 
 ### 2026-11-25 (sesión 21) — Imagen OG con el tagline de tiendas online
 - **`public/images/og/og-default.png`** reemplazada por el usuario: el subtítulo pasa a "Sitios web y tiendas online hechos para tu negocio, no para todos los negocios." Sigue en 1200×630 y con el mismo nombre, así que no hubo cambios de código. Con esto deja de valer la nota de la sesión 20 sobre el tagline anterior.

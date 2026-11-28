@@ -135,4 +135,4 @@ Entonces, ¿qué significa esto para ti, mi cliente?
 
 Cuando busques un profesional para tu próximo proyecto, la pregunta es simple: ¿quieres a alguien que solo sabe usar Divi, o a un socio estratégico que utiliza las herramientas del futuro para construir tu visión de forma más inteligente y segura?
 
-<a class="wp-block-button__link wp-element-button" href="https://wa.me/59898472684?text=Hola%20Néstor%2C%20vi%20tu%20portfolio%20y%20me%20gustaría%20consultarte.HD1" target="_blank" rel="noopener">Hablemos de Tu Proyecto</a>
+<a class="wp-block-button__link wp-element-button" href="https://wa.me/59899474094?text=Hola%20Néstor%2C%20vi%20tu%20portfolio%20y%20me%20gustaría%20consultarte.HD1" target="_blank" rel="noopener">Hablemos de Tu Proyecto</a>

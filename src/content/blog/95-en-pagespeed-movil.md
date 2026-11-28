@@ -234,4 +234,4 @@ Como especialista en <strong>optimización de rendimiento para Divi y WordPress<
 
 <strong>¿Quieres dejar de preocuparte por la velocidad y enfocarte en crecer?</strong>
 
-<a class="wp-block-button__link wp-element-button" href="https://wa.me/59898472684?text=Hola%20Néstor%2C%20vi%20tu%20portfolio%20y%20me%20gustaría%20consultarte.HD1" target="_blank" rel="noopener">Hablemos de tu Velocidad</a>
+<a class="wp-block-button__link wp-element-button" href="https://wa.me/59899474094?text=Hola%20Néstor%2C%20vi%20tu%20portfolio%20y%20me%20gustaría%20consultarte.HD1" target="_blank" rel="noopener">Hablemos de tu Velocidad</a>
