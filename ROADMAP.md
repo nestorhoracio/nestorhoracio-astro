@@ -1,6 +1,10 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-11-28, sesión 22)
+## Estado actual (2026-12-10, sesión 23)
+
+**Contraste del botón "Ver mi trabajo" corregido en modo oscuro** (ver changelog). Probado en local antes de publicar.
+
+## Estado anterior (2026-11-28, sesión 22)
 
 **Número de WhatsApp cambiado a 099 474 094** (`wa.me/59899474094`) en todo el sitio; el anterior ya no se usa (ver changelog).
 
@@ -77,6 +81,10 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2026-12-10 (sesión 23) — Contraste del botón "Ver mi trabajo" en modo oscuro
+- `.btn--outline` usaba `--color-primario` (`#1F7268`) también sobre el fondo oscuro. En `global.css` se agregaron dos reglas bajo `body.dark-mode`: texto y borde en `--color-acento` (`#9CDDCF`); en hover, fondo `--color-acento` y texto `#1A1A1A`.
+- Build local desde `F:` con CSS generado. Home probado en claro y oscuro, en reposo y con hover; el modo claro no cambia.
 
 ### 2026-11-28 (sesión 22) — Número de WhatsApp nuevo: 099 474 094
 - Reemplazados todos los enlaces `wa.me` de `src/` (footer, home, contacto, Política de Privacidad y los CTA de 4 posts) y la referencia en `CLAUDE.md`. El número anterior ya no se usa, por decisión del usuario. Las entradas viejas del changelog conservan el número de ese momento.
