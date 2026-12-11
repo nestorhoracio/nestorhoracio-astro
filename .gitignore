@@ -25,3 +25,6 @@ public/config.php
 
 # jetbrains setting folder
 .idea/
+
+# archivos sueltos generados con Claude, ajenos al sitio
+Claude outputs/

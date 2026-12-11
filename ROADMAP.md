@@ -85,6 +85,8 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 ### 2026-12-10 (sesión 23) — Contraste del botón "Ver mi trabajo" en modo oscuro
 - `.btn--outline` usaba `--color-primario` (`#1F7268`) también sobre el fondo oscuro. En `global.css` se agregaron dos reglas bajo `body.dark-mode`: texto y borde en `--color-acento` (`#9CDDCF`); en hover, fondo `--color-acento` y texto `#1A1A1A`.
 - Build local desde `F:` con CSS generado. Home probado en claro y oscuro, en reposo y con hover; el modo claro no cambia.
+- En 4 posts del blog se quitó un "HD1" sobrante al final del mensaje precargado de WhatsApp.
+- `Claude outputs/` (archivos sueltos ajenos al sitio) agregado a `.gitignore`.
 
 ### 2026-11-28 (sesión 22) — Número de WhatsApp nuevo: 099 474 094
 - Reemplazados todos los enlaces `wa.me` de `src/` (footer, home, contacto, Política de Privacidad y los CTA de 4 posts) y la referencia en `CLAUDE.md`. El número anterior ya no se usa, por decisión del usuario. Las entradas viejas del changelog conservan el número de ese momento.
