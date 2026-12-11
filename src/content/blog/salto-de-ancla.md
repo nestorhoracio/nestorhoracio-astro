@@ -131,4 +131,4 @@ Como has visto, Divi es increíblemente potente, pero a veces hay que conocer su
 
 Espero que esta guía te haya ahorrado horas de frustración. Resolver estos desafíos técnicos es mi especialidad. Si estás cansado de pelear con tu sitio web y prefieres que un experto se encargue de la optimización, el mantenimiento y la solución de problemas, <strong>hablemos.</strong>
 
-<a class="wp-block-button__link wp-element-button" href="https://wa.me/59899474094?text=Hola%20Néstor%2C%20vi%20tu%20portfolio%20y%20me%20gustaría%20consultarte.HD1" target="_blank" rel="noopener">Contactar Ahora</a>
+<a class="wp-block-button__link wp-element-button" href="https://wa.me/59899474094?text=Hola%20Néstor%2C%20vi%20tu%20portfolio%20y%20me%20gustaría%20consultarte." target="_blank" rel="noopener">Contactar Ahora</a>
