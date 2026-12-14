@@ -1,6 +1,10 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-12-10, sesión 23)
+## Estado actual (2026-12-14, sesión 24)
+
+**Isotipo nuevo publicado** en modo claro y oscuro (commit `0a12e13`, deploy OK, verificado en producción). `og-default.png` sigue con el isotipo viejo (ver Próximo).
+
+## Estado anterior (2026-12-10, sesión 23)
 
 **Contraste del botón "Ver mi trabajo" corregido en modo oscuro** (ver changelog). Probado en local antes de publicar.
 
@@ -60,6 +64,8 @@ El detalle de la etapa "sitio construido y deployado" (scaffold, diseño portado
 
 ## Próximo (en orden sugerido)
 
+**Actualizar el isotipo en `public/images/og/og-default.png`** (sesión 24): la imagen que se ve al compartir el sitio conserva el isotipo viejo con bisel, dentro de una placa blanca.
+
 **Pendiente activo #1: cerrar lo del servicio de tiendas online (sesión 20).** Sin constancia de que ya esté hecho:
 1. Revisar el home en producción, incluido el botón "Consultame por WhatsApp" de la tarjeta de tiendas (`PURGE` si la caché muestra la versión vieja).
 2. Pedir la reindexación en Search Console por el título nuevo (lo hace el usuario).
@@ -81,6 +87,12 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2026-12-14 (sesión 24) — Isotipo nuevo
+- Reemplazados los 4 PNG de `public/images/logo/` (claro y oscuro, 500×500 y 132×132) por la versión sin bisel y con fondo transparente. Sin cambios de código.
+- Encabezado probado en vista previa (escritorio y móvil, claro y oscuro): halo entero, sin recorte ni deformación.
+- Deploy OK y SHA-256 de los 4 archivos en producción igual al local. Los PNG se cachean 1 mes (`.htaccess`): un navegador que ya visitó el sitio puede mostrar el anterior hasta refrescar.
+- El `apple-touch-icon` ahora es transparente; no se probó en iOS.
 
 ### 2026-12-10 (sesión 23) — Contraste del botón "Ver mi trabajo" en modo oscuro
 - `.btn--outline` usaba `--color-primario` (`#1F7268`) también sobre el fondo oscuro. En `global.css` se agregaron dos reglas bajo `body.dark-mode`: texto y borde en `--color-acento` (`#9CDDCF`); en hover, fondo `--color-acento` y texto `#1A1A1A`.
