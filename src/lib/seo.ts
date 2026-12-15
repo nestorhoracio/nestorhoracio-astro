@@ -9,7 +9,7 @@ export const AUTHOR = {
     "@type": "PostalAddress" as const,
     addressCountry: "UY",
   },
-  sameAs: ["https://www.facebook.com/nhdigitalspace", "https://www.instagram.com/nh_digital_space/"],
+  sameAs: ["https://www.facebook.com/nhdigitalspace", "https://www.instagram.com/nh_digital_space/", "https://www.linkedin.com/in/nh-digital-space/"],
 };
 
 export function websiteSchema() {
