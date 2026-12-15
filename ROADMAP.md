@@ -1,6 +1,10 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-12-15, sesión 25)
+## Estado actual (2026-12-15, sesión 26)
+
+**Blog: 4 artículos nuevos (12 en total) y portadas de marca en todos.** Las cards del índice ahora generan la portada en 3:2 (antes se recortaba a los lados). Indexación a pedir en Search Console.
+
+## Estado anterior (2026-12-15, sesión 25)
 
 **Página `/marca-blanca/` para agencias y correcciones de SEO técnico** (ver changelog). Es la semana 1 del plan de posicionamiento; sigue `/migracion-wordpress-astro/` y convertir Hefesto, Mimosos y JEC en casos de estudio.
 

@@ -3,6 +3,7 @@ title: "Dejemos de jugar: Cómo uso la IA como un asistente profesional en mi fl
 date: 2025-10-30
 category: "IA y Desarrollo web"
 description: "Cómo uso la inteligencia artificial en mi trabajo diario como desarrollador web: el flujo de trabajo y los asistentes que me ayudan en cada etapa."
+cover: "./ia-asistente-profesional.png"
 ---
 
 Inteligencia Artificial. Parece que no se puede pasar un día sin oír hablar de ella. Para algunos, es la herramienta mágica que resolverá todos nuestros problemas (o nos quitará el trabajo). Para otros, es simplemente un juguete divertido para generar imágenes graciosas o reescribir correos electrónicos.

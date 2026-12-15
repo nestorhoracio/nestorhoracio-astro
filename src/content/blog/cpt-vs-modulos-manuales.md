@@ -3,6 +3,7 @@ title: "CPT vs. Módulos Manuales en Divi: Mi experiencia y por qué elegí el m
 date: 2025-10-31
 category: "diseño web"
 description: "¿Custom Post Type con ACF o módulos manuales de Divi? Cuándo conviene cada opción para armar un portafolio o una sección de servicios en WordPress."
+cover: "./cpt-vs-modulos-manuales.png"
 ---
 
 <hr class="wp-block-separator has-alpha-channel-opacity" />
