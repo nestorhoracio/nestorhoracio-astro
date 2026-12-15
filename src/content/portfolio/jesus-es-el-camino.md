@@ -1,5 +1,6 @@
 ---
 title: "Jesús es el Camino"
+seoTitle: "Sitio en WordPress FSE para una iglesia, migrado desde Divi"
 summary: "Sitio de iglesia con tema FSE custom, 12 bloques Gutenberg propios y migración completa desde Divi."
 liveUrl: "https://jesuseselcamino.uy/"
 stack: "WordPress FSE · jec-theme (tema custom) · jec-blocks (12 bloques Gutenberg) · LiteSpeed Cache · Cloudflare CDN · Rank Math SEO · UpdraftPlus · HostGator"

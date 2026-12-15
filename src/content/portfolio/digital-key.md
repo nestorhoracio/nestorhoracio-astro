@@ -1,5 +1,6 @@
 ---
 title: "Digital Key"
+seoTitle: "Sitio en WordPress con tema propio para una academia"
 summary: "Sitio para una academia de educación financiera, con ebook a la venta, curso anunciado y correo automatizado."
 liveUrl: "https://digitalkey.academy"
 stack: "WordPress · Tema propio (dkey-theme) · Hotmart · MailerLite · Brevo · Rank Math"

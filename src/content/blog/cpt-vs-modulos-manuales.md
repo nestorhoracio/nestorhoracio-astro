@@ -2,7 +2,7 @@
 title: "CPT vs. Módulos Manuales en Divi: Mi experiencia y por qué elegí el método manual"
 date: 2025-10-31
 category: "diseño web"
-description: "Estás frente a tu editor de Divi, listo para construir una de las secciones más importantes de tu sitio: tu portafolio, tus servicios, o como en mi caso, una lista de infoproductos. Y aquí surge el primer gran dilema del desarrollador: ¿Qué es mejor? ¿Usar un Custom Post Type (CPT) con Advanced Custom Fields (ACF)…"
+description: "¿Custom Post Type con ACF o módulos manuales de Divi? Cuándo conviene cada opción para armar un portafolio o una sección de servicios en WordPress."
 ---
 
 <hr class="wp-block-separator has-alpha-channel-opacity" />

@@ -1,7 +1,8 @@
 ---
 title: "Mimosos"
+seoTitle: "Catálogo web de ropa en Astro administrado desde Notion"
 summary: "Catálogo de ropa con CMS headless en Notion, buscador en tiempo real y asistente IA de regalo."
-liveUrl: "https://mimosos.netlify.app/"
+liveUrl: "https://mimosos.com.uy/"
 stack: "Astro · Notion API · Netlify Functions · Claude API (Haiku) · CSS puro · Bodoni Moda + Montserrat · Deploy automático desde GitHub"
 order: 4
 cover: "./mimosos.jpg"

@@ -2,7 +2,7 @@
 title: "Por qué el Salto de Ancla de Divi Falla en el Theme Builder (y la ÚNICA solución que funciona)"
 date: 2025-10-30
 category: "diseño web"
-description: "Estás en la recta final. Has creado una hermosa página web “One-Page” con Divi. Has utilizado el poderoso Constructor de Temas (Theme Builder) para diseñar una cabecera fija (header) que se mantiene visible mientras te desplazas y un cuerpo personalizado (Custom Body) para tu página de inicio. Creas tu menú de navegación con enlaces de…"
+description: "Por qué un header fijo en Divi tapa el título de la sección al hacer clic en un enlace de ancla, y cómo solucionar ese salto en un sitio one-page."
 ---
 
 Estás en la recta final. Has creado una hermosa página web "One-Page" con Divi. Has utilizado el poderoso Constructor de Temas (Theme Builder) para diseñar una cabecera fija (header) que se mantiene visible mientras te desplazas y un cuerpo personalizado (Custom Body) para tu página de inicio. Creas tu menú de navegación con enlaces de ancla (ej. <code>/#servicios</code>), lo pruebas con orgullo y…

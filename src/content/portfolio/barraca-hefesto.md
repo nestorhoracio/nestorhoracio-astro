@@ -1,7 +1,8 @@
 ---
 title: "Barraca Hefesto"
+seoTitle: "Sitio web en Astro para una barraca de materiales"
 summary: "Sitio web para barraca de materiales con calculadora de materiales, asistente IA y dark mode."
-liveUrl: "https://barraca-hefesto.netlify.app/"
+liveUrl: "https://hefesto.com.uy/"
 stack: "Astro · TypeScript · Netlify · lucide-astro · Claude API (Haiku) · CSS custom properties · Deploy automático desde GitHub"
 order: 1
 cover: "./barraca-hefesto.jpg"

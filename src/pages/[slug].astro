@@ -28,6 +28,20 @@ const { Content } = await render(entry);
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat("es-UY", { day: "2-digit", month: "2-digit", year: "numeric" }).format(date);
 
+const related =
+  kind === "blog"
+    ? (await getCollection("blog"))
+        .filter((p) => p.id !== entry.id)
+        .sort(
+          (a, b) =>
+            Number(b.data.category === entry.data.category) - Number(a.data.category === entry.data.category) ||
+            b.data.date.getTime() - a.data.date.getTime(),
+        )
+        .slice(0, 3)
+    : [];
+
+const pageTitle = kind === "portfolio" && entry.data.seoTitle ? entry.data.seoTitle : entry.data.title;
+
 const description =
   kind === "blog" ? entry.data.description : entry.data.summary;
 
@@ -53,7 +67,7 @@ const jsonLd =
 ---
 
 <Layout
-  title={`${entry.data.title} — Néstor Horacio Díaz`}
+  title={`${pageTitle} — Néstor Horacio Díaz`}
   description={description}
   image={ogImageURL}
   type={kind === "blog" ? "article" : "website"}
@@ -72,7 +86,7 @@ const jsonLd =
 
     {entry.data.cover && (
       <div class="post-entry__cover">
-        <Image src={entry.data.cover} alt="" width={960} height={440} />
+        <Image src={entry.data.cover} alt="" width={960} height={440} loading="eager" fetchpriority="high" />
       </div>
     )}
 
@@ -87,5 +101,21 @@ const jsonLd =
     {kind === "portfolio" && (
       <p class="post-entry__meta"><strong>Stack tecnológico:</strong> {entry.data.stack}</p>
     )}
+
+    <aside class="post-entry__next">
+      {related.length > 0 && (
+        <>
+          <h2>Seguí leyendo</h2>
+          <ul>
+            {related.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a></li>)}
+          </ul>
+        </>
+      )}
+      <h2>¿Necesitás una web?</h2>
+      <p>
+        Mirá <a href="/#diseno-web">en qué te puedo ayudar</a> o <a href="/contacto/">contame tu proyecto</a>.
+        Si tenés una agencia, también trabajo <a href="/marca-blanca/">en marca blanca</a>.
+      </p>
+    </aside>
   </main>
 </Layout>

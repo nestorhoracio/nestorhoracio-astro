@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import { websiteSchema } from "../lib/seo";
+import { websiteSchema, professionalServiceSchema } from "../lib/seo";
 import "../styles/home.css";
 
 const portfolio = (await getCollection("portfolio")).sort((a, b) => a.data.order - b.data.order);
@@ -53,7 +53,7 @@ const about = [
 <Layout
   title="Diseñador Web Freelance en Uruguay y Tiendas Online | NH"
   description="Diseñador web freelance en Uruguay. Sitios a medida con WordPress y Astro, y tiendas online con WooCommerce. Todo el país y Latinoamérica."
-  jsonLd={websiteSchema()}
+  jsonLd={[websiteSchema(), professionalServiceSchema()]}
 >
   <main>
     <section class="section hero">

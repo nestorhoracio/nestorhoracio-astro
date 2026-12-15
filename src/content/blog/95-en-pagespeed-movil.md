@@ -2,7 +2,7 @@
 title: "Mi Guía Definitiva: Cómo logré un 95 en PageSpeed Móvil con Divi y LiteSpeed"
 date: 2025-10-29
 category: "diseño web"
-description: "¿Es Divi lento? Si has pasado algo de tiempo en foros de WordPress o grupos de Facebook, seguro que has leído esa afirmación docenas de veces. Es, quizás, el mito más grande que rodea a este increíble constructor visual. Tal vez tú mismo estés frustrado porque tu sitio web Divi no logra despegar en Google…"
+description: "¿Es Divi lento? Cómo llevé mi sitio hecho con Divi a 95 en PageSpeed móvil y qué configurar para que un WordPress con Divi cargue rápido."
 cover: "./95-en-pagespeed-movil.png"
 ---
 

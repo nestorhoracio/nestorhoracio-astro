@@ -1,5 +1,6 @@
 ---
 title: "Atalaias Rou"
+seoTitle: "Portal en Astro de radios evangélicas en vivo"
 summary: "Portal de 20 radios evangélicas en vivo, con subsitios institucionales de IMTF Uruguay y Brasil."
 liveUrl: "https://atalaiasrou.netlify.app/"
 stack: "Astro · Content Collections · CSS Custom Properties · Fontsource (Montserrat + Lora self-hosted) · Netlify · Deploy automático desde GitHub"

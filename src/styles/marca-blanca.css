@@ -1,0 +1,45 @@
+.mb {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 6rem 1.5rem 4rem;
+}
+
+.mb h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.mb h2 {
+  margin-top: 2.5rem;
+}
+
+.mb h3 {
+  font-size: 1.4rem;
+  margin: 1.5rem 0 0.25rem;
+}
+
+.mb__faq p {
+  margin-top: 0;
+}
+
+.mb__lead {
+  font-size: 1.6rem;
+  color: var(--texto-suave);
+  line-height: 1.5;
+}
+
+.mb li {
+  margin-bottom: 0.5rem;
+}
+
+.mb__cta {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-primario);
+  border-radius: 12px;
+  background-color: var(--bg-superficie);
+  text-align: center;
+}
+
+.mb__cta p {
+  margin-top: 0;
+}

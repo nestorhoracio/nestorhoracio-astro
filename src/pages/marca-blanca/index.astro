@@ -1,0 +1,85 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { serviceSchema, faqSchema } from "../../lib/seo";
+import "../../styles/marca-blanca.css";
+
+const title = "Desarrollo web en marca blanca para agencias | NH";
+const description =
+  "Tú vendes el sitio y yo lo construyo y lo mantengo bajo tu marca. WordPress, Astro y WooCommerce para agencias de marketing, redes y branding.";
+const url = new URL("/marca-blanca/", Astro.site).toString();
+const wa =
+  "https://wa.me/59899474094?text=" +
+  encodeURIComponent("Hola Néstor, tengo una agencia y quiero consultarte por desarrollo web en marca blanca.");
+
+const services = [
+  "Landings y sitios institucionales en WordPress o Astro",
+  "Tiendas online con WooCommerce",
+  "Catálogos con panel, para que tu cliente cargue sus productos",
+  "Calculadoras y asistentes con IA",
+  "SEO técnico, velocidad y mantenimiento mensual",
+];
+
+const steps = [
+  { title: "Me pasas el brief", text: ", con el diseño o algunas referencias." },
+  { title: "Te envío alcance, plazo y precio", text: " antes de empezar." },
+  { title: "Lo construyo", text: ", con pago por etapas." },
+  { title: "Te lo entrego", text: " con un manual de edición. Si después quieres, me ocupo del mantenimiento." },
+];
+
+const cases = [
+  { id: "barraca-hefesto", text: "sitio en Astro con calculadora de materiales y asistente con IA." },
+  { id: "mimosos", text: "catálogo de ropa que se administra desde Notion, con consulta por WhatsApp." },
+  { id: "digital-key", text: "sitio en WordPress con tema propio, integrado con MailerLite y Brevo." },
+  { id: "jesus-es-el-camino", text: "sitio de una comunidad cristiana, migrado desde Divi." },
+];
+const portfolio = await getCollection("portfolio");
+const nameOf = (id: string) => portfolio.find((p) => p.id === id)?.data.title ?? id;
+
+const faqs = [
+  { q: "¿Mi cliente va a saber que trabajas tú?", a: "No, salvo que tú quieras. Puedo entregar sin ningún crédito mío." },
+  { q: "¿Trabajas con mi diseño?", a: "Sí. Puedo partir de tu diseño o de referencias." },
+  { q: "¿WordPress o Astro?", a: "WordPress si tu cliente va a editar mucho el sitio. Astro si la prioridad es la velocidad y el contenido cambia poco. Lo vemos según el proyecto." },
+  { q: "¿Puedo probar con algo chico?", a: "Sí. Una landing es una buena forma de ver cómo trabajamos antes de pasar a algo más grande." },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  jsonLd={[serviceSchema({ name: "Desarrollo web en marca blanca para agencias", description, url }), faqSchema(faqs)]}
+>
+  <main class="mb">
+    <h1>Desarrollo web en marca blanca para agencias</h1>
+    <p class="mb__lead">Tú vendes el sitio. Yo lo construyo y lo mantengo, bajo tu marca.</p>
+    <p>Soy Néstor Horacio, desarrollador web freelance desde 2020. Trabajo desde Uruguay con agencias de marketing, redes y branding que no quieren decirle que no a un cliente que les pide una web. Hablas directo conmigo, sin intermediarios.</p>
+
+    <h2>En qué te puedo ayudar</h2>
+    <ul>
+      {services.map((s) => <li>{s}</li>)}
+    </ul>
+
+    <h2>Cómo trabajamos</h2>
+    <ol>
+      {steps.map((s) => <li><strong>{s.title}</strong>{s.text}</li>)}
+    </ol>
+
+    <h2>Trabajos</h2>
+    <ul>
+      {cases.map((c) => <li><a href={`/${c.id}/`}><strong>{nameOf(c.id)}</strong></a>: {c.text}</li>)}
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    {faqs.map((f) => (
+      <div class="mb__faq">
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+
+    <div class="mb__cta">
+      <p><strong>¿Tienes un proyecto en mente?</strong> Cuéntamelo por WhatsApp y te respondo con alcance y plazo.</p>
+      <a class="btn" href={wa} target="_blank" rel="noopener">Escribirme por WhatsApp</a>
+    </div>
+  </main>
+</Layout>

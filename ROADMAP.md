@@ -1,6 +1,10 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-12-14, sesión 24)
+## Estado actual (2026-12-15, sesión 25)
+
+**Página `/marca-blanca/` para agencias y correcciones de SEO técnico** (ver changelog). Es la semana 1 del plan de posicionamiento; sigue `/migracion-wordpress-astro/` y convertir Hefesto, Mimosos y JEC en casos de estudio.
+
+## Estado anterior (2026-12-14, sesión 24)
 
 **Isotipo nuevo publicado** en modo claro y oscuro (commit `0a12e13`, deploy OK, verificado en producción). `og-default.png` sigue con el isotipo viejo (ver Próximo).
 
@@ -81,6 +85,15 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2026-12-15 (sesión 25) — Página de marca blanca y SEO técnico
+
+- Nueva `/marca-blanca/` (texto aprobado por NH), con JSON-LD `Service` y `FAQPage` y enlace en el footer.
+- Posts y casos terminan con enlaces internos (posts relacionados, servicios, contacto, marca blanca).
+- `seoTitle` opcional en la collection `portfolio` para el `<title>` de cada caso.
+- Reescritas 4 metadescripciones que venían cortadas desde WordPress.
+- `ProfessionalService` en el home; portada de posts y casos con `loading="eager"` y `fetchpriority="high"`.
+- "Ver sitio en vivo" de Hefesto y Mimosos apunta a sus dominios `.com.uy`.
 
 ### 2026-12-14 (sesión 24) — Isotipo nuevo
 - Reemplazados los 4 PNG de `public/images/logo/` (claro y oscuro, 500×500 y 132×132) por la versión sin bisel y con fondo transparente. Sin cambios de código.

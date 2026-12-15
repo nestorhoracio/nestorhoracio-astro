@@ -27,6 +27,8 @@ const portfolio = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // Opcional: título para <title>/buscadores. Si falta, se usa `title`.
+      seoTitle: z.string().optional(),
       summary: z.string(),
       liveUrl: z.string().url(),
       stack: z.string(),
