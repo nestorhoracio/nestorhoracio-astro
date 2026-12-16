@@ -22,7 +22,7 @@ cover: "./como-protejo-y-acelero-los-sitios-web.png"
 
 <h2>¿Qué resultados reales obtengo con esto?</h2>
 
-<p>El sitio de jesuseselcamino.uy — construido con WordPress FSE y con Cloudflare + LiteSpeed — obtiene 76 puntos de rendimiento en móvil, 100 en Prácticas Recomendadas y 100 en SEO según Google PageSpeed. Para un sitio WordPress en hosting compartido, esos son números excelentes.</p>
+<p>El sitio de jesuseselcamino.uy, cuando estaba en WordPress FSE con Cloudflare + LiteSpeed (hoy está en Astro), obtenía 76 puntos de rendimiento en móvil, 100 en Prácticas Recomendadas y 100 en SEO según Google PageSpeed. Para un sitio WordPress en hosting compartido, esos son números excelentes.</p>
 
 <h2>¿Tu sitio actual tiene esta protección?</h2>
 

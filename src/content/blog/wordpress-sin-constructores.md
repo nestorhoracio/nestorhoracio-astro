@@ -18,7 +18,7 @@ cover: "./wordpress-sin-constructores.png"
 
 <h2>Un ejemplo real: Jesús es el Camino</h2>
 
-<p>Para este proyecto desarrollé un tema FSE completamente personalizado y 12 bloques Gutenberg propios. El resultado: un sitio que carga rápido, obtiene 100 puntos en Prácticas Recomendadas de Google y el cliente puede actualizar su contenido sin tocar una línea de código.</p>
+<p>Para este proyecto desarrollé un tema FSE completamente personalizado y 12 bloques Gutenberg propios. El resultado fue un sitio rápido, con 100 puntos en Prácticas Recomendadas de Google, que se podía actualizar sin tocar una línea de código. Más adelante el sitio pasó a Astro; <a href="/migrar-wordpress-a-astro/">acá cuento por qué y cómo</a>.</p>
 
 <h2>¿Cuándo conviene FSE y cuándo conviene Divi?</h2>
 

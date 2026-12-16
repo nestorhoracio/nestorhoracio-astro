@@ -1,29 +1,33 @@
 ---
 title: "Jesús es el Camino"
-seoTitle: "Sitio en WordPress FSE para una iglesia, migrado desde Divi"
-summary: "Sitio de iglesia con tema FSE custom, 12 bloques Gutenberg propios y migración completa desde Divi."
+seoTitle: "Migración de WordPress a Astro para el sitio de una iglesia"
+summary: "Sitio de iglesia migrado de WordPress a Astro, con podcast semanal, mismas URLs y alojado en Cloudflare."
 liveUrl: "https://jesuseselcamino.uy/"
-stack: "WordPress FSE · jec-theme (tema custom) · jec-blocks (12 bloques Gutenberg) · LiteSpeed Cache · Cloudflare CDN · Rank Math SEO · UpdraftPlus · HostGator"
+stack: "Astro · Content Collections · Cloudflare Pages · Web3Forms · Google Analytics 4 · YouVersion Platform"
 order: 5
 cover: "./jesus-es-el-camino.jpg"
 ---
 
-<p>Sitio web completo para iglesia evangélica en Uruguay. Construido con arquitectura FSE custom desde cero, sin constructores de página.</p>
+<p>Sitio web completo para una iglesia evangélica de Paso de los Toros, Uruguay. Lo llevé en dos etapas: primero de Divi a WordPress con tema propio, y después de WordPress a Astro, que es como funciona hoy.</p>
 
 <h2>El proyecto</h2>
 
-<p>La iglesia tenía un sitio construido con Divi con años de contenido acumulado — 58 posts, páginas, galería y secciones complejas. Necesitaban modernizar completamente la arquitectura sin perder nada del contenido existente.</p>
+<p>La iglesia tenía un sitio con años de contenido acumulado: páginas, galería y un episodio de podcast nuevo cada semana. Los posts semanales tenían siempre la misma estructura y solo cambiaban unos pocos datos, así que un WordPress completo era más de lo necesario. El objetivo fue abaratar el hosting y el mantenimiento sin cortar esa publicación semanal.</p>
 
 <h2>La solución</h2>
 
-<h4>Tema FSE custom desde cero</h4>
-<p>Construí jec-theme, un tema WordPress de Full Site Editing completamente personalizado sin usar Divi ni ningún constructor de página. Cada parte del sitio — header, footer, plantillas — está construida con bloques nativos de Gutenberg.</p>
+<h3>Migración a Astro con las mismas URLs</h3>
+<p>Extraje el contenido por la API REST de WordPress y rearmé el sitio en Astro, conservando las direcciones de las páginas y de los episodios para cuidar lo que ya estaba en Google.</p>
 
-<h4>12 bloques Gutenberg custom</h4>
-<p>Desarrollé jec-blocks, un plugin propio con 12 bloques Gutenberg personalizados con build process en npm. Cada bloque resuelve una necesidad específica del sitio que los bloques nativos no cubrían.</p>
+<h3>Una sola plantilla para el podcast</h3>
+<p>Cada episodio es un archivo con sus enlaces de Spotify, YouTube o Facebook, el resumen y la portada. La plantilla arma el resto, incluido el texto de los pasajes bíblicos citados, que se trae desde YouVersion.</p>
 
-<h4>Migración completa desde Divi</h4>
-<p>Desarrollé jec-migrator, un plugin a medida que migró los 58 posts del formato propietario de Divi Builder al formato nativo de Gutenberg, sin pérdida de contenido.</p>
+<h3>SEO y medición</h3>
+<p>Títulos y descripciones por página, sitemap, datos estructurados de iglesia y de episodio, y Google Analytics 4 que se carga solo si la persona acepta las cookies.</p>
 
-<h4>Performance y seguridad</h4>
-<p>PageSpeed mobile: Home 73 / Niños 77 / Galería 77 / Best Practices 100 en todas las páginas. Stack de seguridad: Cloudflare + WPS Hide Login + 2FA TOTP con Google Authenticator.</p>
+<h3>Publicación automática</h3>
+<p>El sitio se aloja en Cloudflare Pages y se publica solo con cada cambio en el repositorio, sin servidor ni plugins que actualizar.</p>
+
+<h2>La etapa anterior en WordPress</h2>
+
+<p>Antes de pasar a Astro, saqué el sitio de Divi: construí un tema FSE a medida, 12 bloques Gutenberg propios y un plugin que migró 58 posts al formato nativo de WordPress. Cómo fue el paso siguiente lo cuento en <a href="/migrar-wordpress-a-astro/">cómo migro un sitio de WordPress a Astro</a>.</p>
