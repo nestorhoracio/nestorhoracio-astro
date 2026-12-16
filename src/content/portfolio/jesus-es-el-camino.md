@@ -28,6 +28,9 @@ cover: "./jesus-es-el-camino.jpg"
 <h3>Publicación automática</h3>
 <p>El sitio se aloja en Cloudflare Pages y se publica solo con cada cambio en el repositorio, sin servidor ni plugins que actualizar.</p>
 
+<h3>El resultado</h3>
+<p>En PageSpeed el rendimiento en móvil pasó de 76, cuando estaba en WordPress, a 98 en Astro (100 en escritorio), con 100 en prácticas recomendadas y en SEO. Medición del 15 de diciembre de 2026.</p>
+
 <h2>La etapa anterior en WordPress</h2>
 
 <p>Antes de pasar a Astro, saqué el sitio de Divi: construí un tema FSE a medida, 12 bloques Gutenberg propios y un plugin que migró 58 posts al formato nativo de WordPress. Cómo fue el paso siguiente lo cuento en <a href="/migrar-wordpress-a-astro/">cómo migro un sitio de WordPress a Astro</a>.</p>
