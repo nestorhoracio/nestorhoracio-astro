@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 import sitemap from '@astrojs/sitemap';
+import { readFileSync, existsSync } from 'node:fs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,7 +11,24 @@ export default defineConfig({
   // no romper URLs indexadas al migrar. Ver CLAUDE.md.
   site: 'https://nestorhoracio.com',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // lastmod solo donde la fecha es real: los artículos del blog usan la
+      // fecha de su frontmatter. El resto no lleva lastmod (una fecha de build
+      // igual para todo haría que Google lo ignore).
+      serialize(item) {
+        const m = item.url.match(/^https:\/\/nestorhoracio\.com\/([^/]+)\/$/);
+        if (m) {
+          const f = `./src/content/blog/${m[1]}.md`;
+          if (existsSync(f)) {
+            const d = readFileSync(f, 'utf-8').match(/^date:\s*(\d{4}-\d{2}-\d{2})/m);
+            if (d) item.lastmod = new Date(d[1]).toISOString();
+          }
+        }
+        return item;
+      },
+    }),
+  ],
   // assetsInlineLimit: 0 fuerza que Astro/Vite externalicen scripts y CSS
   // chicos en vez de embeberlos como <style>/<script> inline en el HTML.
   // El CSP de public/.htaccess es "default-src 'self'" (sin 'unsafe-inline'),

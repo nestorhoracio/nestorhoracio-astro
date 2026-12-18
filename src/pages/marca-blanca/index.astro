@@ -64,6 +64,8 @@ const faqs = [
       {steps.map((s) => <li><strong>{s.title}</strong>{s.text}</li>)}
     </ol>
 
+    <p>Si el cliente ya tiene un WordPress, también migro sitios a Astro: <a href="/migracion-wordpress-astro/">migración de WordPress a Astro</a>.</p>
+
     <h2>Trabajos</h2>
     <ul>
       {cases.map((c) => <li><a href={`/${c.id}/`}><strong>{nameOf(c.id)}</strong></a>: {c.text}</li>)}

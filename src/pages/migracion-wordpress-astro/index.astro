@@ -1,0 +1,95 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { serviceSchema, faqSchema } from "../../lib/seo";
+import "../../styles/marca-blanca.css";
+
+const title = "Migración de WordPress a Astro sin perder URLs ni posicionamiento | NH";
+const description =
+  "Paso un sitio de WordPress a Astro conservando el contenido, las URLs y el SEO. Más rápido y con menos para mantener. Casos reales: Jesús es el Camino y este mismo sitio.";
+const url = new URL("/migracion-wordpress-astro/", Astro.site).toString();
+const wa =
+  "https://wa.me/59899474094?text=" +
+  encodeURIComponent("Hola Néstor, quiero consultarte por migrar un sitio de WordPress a Astro.");
+
+const steps = [
+  { title: "Inventario", text: ": páginas, entradas, imágenes, formularios, medición y todas las URLs. Reviso en Search Console qué páginas reciben visitas." },
+  { title: "Contenido", text: ": lo extraigo por la API de WordPress y lo limpio. Con Divi y otros constructores visuales hay que revisar a mano lo que tiene maquetación propia." },
+  { title: "Mismas URLs", text: ": cada página conserva su dirección. Lo que cambia o desaparece lleva una redirección 301 hacia su reemplazo." },
+  { title: "Lo que hacía un plugin", text: ": formulario, medición, SEO, sitemap y datos estructurados pasan al código del sitio." },
+  { title: "Publicación", text: ": reviso en producción, no solo en mi máquina, y sigo el Search Console durante el primer mes." },
+];
+
+const whenYes = [
+  "El contenido cambia poco o siempre con la misma estructura.",
+  "Quieres un sitio más rápido y menos cosas que actualizar.",
+  "Pagas un hosting o un mantenimiento que ya no se justifica.",
+];
+const whenNo = [
+  "Tienes una tienda con pedidos y stock que se gestionan a diario.",
+  "Varias personas editan el sitio todos los días.",
+  "Dependes de plugins que no tienen reemplazo simple.",
+];
+
+const cases = [
+  { id: "jesus-es-el-camino", text: "sitio de una comunidad cristiana, de Divi a WordPress con tema propio y después a Astro, con las mismas URLs." },
+];
+const portfolio = await getCollection("portfolio");
+const nameOf = (id: string) => portfolio.find((p) => p.id === id)?.data.title ?? id;
+
+const faqs = [
+  { q: "¿Voy a perder posicionamiento en Google?", a: "El objetivo es que no. Mantengo las URLs, pongo redirecciones 301 donde algo cambia, conservo títulos y descripciones y reviso Search Console después de publicar." },
+  { q: "¿Qué pasa con el formulario de contacto y la analítica?", a: "Se reemplazan dentro del sitio: el formulario con un envío de correo propio y Google Analytics 4 cargado desde el código, con consentimiento de cookies donde corresponde." },
+  { q: "¿Mi equipo va a poder editar contenido?", a: "Depende del caso. Si se edita mucho y a diario, probablemente te convenga quedarte en WordPress. Si cambian pocos datos, el contenido vive en archivos simples y te dejo un manual." },
+  { q: "¿Dónde se aloja un sitio en Astro?", a: "En casi cualquier lado, porque es un sitio estático. Jesús es el Camino está en Cloudflare Pages; este sitio, en un hosting compartido sin Node.js, publicado desde GitHub." },
+  { q: "¿Y si no conviene migrar?", a: "Te lo digo. A veces alcanza con optimizar el WordPress que ya tienes." },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  jsonLd={[serviceSchema({ name: "Migración de WordPress a Astro", description, url }), faqSchema(faqs)]}
+>
+  <main class="mb">
+    <h1>Migración de WordPress a Astro</h1>
+    <p class="mb__lead">Un sitio más rápido y con menos para mantener, sin perder tus URLs ni lo que ya posicionaste.</p>
+    <p>Soy Néstor Horacio, desarrollador web freelance desde 2020. Migré a Astro el sitio de una comunidad cristiana y este mismo sitio, que estaba en WordPress con Divi. Si eres una agencia y el sitio es de un cliente tuyo, también lo hago <a href="/marca-blanca/">en marca blanca</a>.</p>
+
+    <h2>Cómo lo hago</h2>
+    <ol>
+      {steps.map((s) => <li><strong>{s.title}</strong>{s.text}</li>)}
+    </ol>
+    <p>El detalle completo está en <a href="/migrar-wordpress-a-astro/">cómo migro un sitio de WordPress a Astro sin perder el contenido ni las URLs</a>.</p>
+
+    <h2>Cuándo conviene</h2>
+    <ul>
+      {whenYes.map((s) => <li>{s}</li>)}
+    </ul>
+
+    <h2>Cuándo no conviene</h2>
+    <ul>
+      {whenNo.map((s) => <li>{s}</li>)}
+    </ul>
+    <p>Para decidir entre las dos opciones: <a href="/wordpress-o-astro-para-agencias/">WordPress o Astro: cuál conviene</a>.</p>
+
+    <h2>Trabajos</h2>
+    <ul>
+      {cases.map((c) => <li><a href={`/${c.id}/`}><strong>{nameOf(c.id)}</strong></a>: {c.text}</li>)}
+      <li><strong>Este sitio</strong>: migrado desde WordPress con Divi, con las mismas URLs.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    {faqs.map((f) => (
+      <div class="mb__faq">
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </div>
+    ))}
+
+    <div class="mb__cta">
+      <p><strong>¿Tienes un WordPress que te pesa?</strong> Pásame la dirección y te digo si conviene migrarlo o si alcanza con optimizarlo.</p>
+      <a class="btn" href={wa} target="_blank" rel="noopener">Escribirme por WhatsApp</a>
+    </div>
+  </main>
+</Layout>

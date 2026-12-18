@@ -58,4 +58,6 @@ cover: "./migrar-wordpress-a-astro.png"
 
 <h2>¿Tenés un WordPress que te pesa?</h2>
 
+<p>Más sobre el servicio: <a href="/migracion-wordpress-astro/">migración de WordPress a Astro</a>.</p>
+
 <p><a href="/contacto/">Pasame la dirección</a> y te digo si conviene migrarlo o si alcanza con optimizarlo. Si sos una agencia y el sitio es de un cliente tuyo, también lo hago <a href="/marca-blanca/">en marca blanca</a>.</p>
