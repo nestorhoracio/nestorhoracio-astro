@@ -1,6 +1,14 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-12-15, sesión 26)
+## Estado actual (2026-12-19, sesión 28)
+
+**Página `/migracion-wordpress-astro/` publicada** (commit `2e8cd14`, deploy OK): voz de "tú", un solo caso real más este sitio, enlazada desde `/marca-blanca/` y desde el artículo `migrar-wordpress-a-astro`. El sitemap ahora lleva `lastmod` solo en los artículos del blog, con la fecha real del frontmatter. Es la semana 2 del plan de posicionamiento.
+
+## Estado anterior (2026-12-16, sesión 27)
+
+**Fondo nuevo en el hero del home**: capturas del portfolio por CSS en desktop y solo un resplandor en tablet y celular (commit `4671cfd`, verificado en producción).
+
+## Estado anterior (2026-12-15, sesión 26)
 
 **Blog: 4 artículos nuevos (12 en total) y portadas de marca en todos.** Las cards del índice ahora generan la portada en 3:2 (antes se recortaba a los lados). Indexación a pedir en Search Console.
 
@@ -66,6 +74,8 @@ Agosto y septiembre (sesiones 1 a 15): ver el resumen al final del changelog.
 
 ## Próximo (en orden sugerido)
 
+**Plan de posicionamiento (desde la sesión 28):** sigue la semana 3 (convertir Hefesto, Mimosos y Jesús es el Camino en casos enlazados), después la semana 4 (local y reseñas) y, desde enero, 2 artículos por mes. Hacia el 22/12, revisar en Search Console si entraron a Google `/marca-blanca/`, `/migracion-wordpress-astro/`, `/blog/` y los 4 artículos nuevos de la sesión 26.
+
 **Actualizar el isotipo en `public/images/og/og-default.png`** (sesión 24): la imagen que se ve al compartir el sitio conserva el isotipo viejo con bisel, dentro de una placa blanca.
 
 **Pendiente activo #1: cerrar lo del servicio de tiendas online (sesión 20).** Sin constancia de que ya esté hecho:
@@ -89,6 +99,21 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2026-12-19 — Orden de GitHub y del ROADMAP
+
+- Dos repos de clientes pasaron a privado. Siguen públicos este sitio y los proyectos que se muestran como casos. Sin cambios de código.
+- `ROADMAP.md` estaba guardado con finales de línea CRLF y el repo lo versiona en LF: el diff marcaba el archivo entero. Quedó en LF; si el editor lo vuelve a guardar en CRLF, el diff va a volver a verse enorme.
+
+### 2026-12-18 (sesión 28) — Página de migración y lastmod
+
+- Nueva `src/pages/migracion-wordpress-astro/index.astro`, con enlaces desde `/marca-blanca/` y desde `migrar-wordpress-a-astro.md`.
+- `astro.config.mjs`: `lastmod` en el sitemap solo para los artículos del blog.
+- Search Console: indexación pedida para la página nueva y quitado el `sitemap_index.xml` viejo (queda solo `sitemap-index.xml`).
+
+### 2026-12-16 — Fondo del hero
+
+- `public/images/hero/hero-fondo.webp` (26 KB) y `.hero::before` en `home.css`. Sin cambios en el HTML. Por debajo de 980px no se carga la imagen.
 
 ### 2026-12-15 (sesión 25) — Página de marca blanca y SEO técnico
 
