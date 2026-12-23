@@ -16,14 +16,14 @@ cover: "./digital-key.jpg"
 
 <h2>La solución</h2>
 
-<h4>Tema de WordPress a medida</h4>
+<h3>Tema de WordPress a medida</h3>
 <p>Desarrollé el sitio completo con un tema propio (dkey-theme), sin constructores visuales ni plantillas.</p>
 
-<h4>Pagos y correo</h4>
+<h3>Pagos y correo</h3>
 <p>La compra se hace con Hotmart. El formulario de contacto se integra con MailerLite y con Brevo para el envío de correos, con doble confirmación en español.</p>
 
-<h4>SEO y velocidad</h4>
+<h3>SEO y velocidad</h3>
 <p>Configuré el SEO con Rank Math y optimicé la velocidad de carga. En PageSpeed Insights (móvil, 22/11/2026) el inicio marca 99 en Rendimiento y 100 en Accesibilidad, Prácticas recomendadas y SEO.</p>
 
-<h4>Manual de edición</h4>
+<h3>Manual de edición</h3>
 <p>Entregué un manual para que el cliente pueda editar el contenido del sitio por su cuenta.</p>

@@ -16,14 +16,18 @@ cover: "./mimosos.jpg"
 
 <h2>La solución</h2>
 
-<h4>CMS headless con Notion</h4>
+<h3>CMS headless con Notion</h3>
 <p>El catálogo se alimenta en tiempo real desde Notion — el cliente carga y actualiza sus productos directamente desde una tabla, sin tocar código ni paneles de administración complejos.</p>
 
-<h4>Asistente IA de regalos</h4>
+<h3>Asistente IA de regalos</h3>
 <p>Integré un asistente con Claude API que recibe el presupuesto y la categoría del visitante y recomienda productos del catálogo real. No respuestas genéricas — recomendaciones basadas en el stock actual de la tienda.</p>
 
-<h4>Buscador en tiempo real</h4>
+<h3>Buscador en tiempo real</h3>
 <p>Filtro por categoría y buscador en tiempo real sin recargar la página, para que el visitante encuentre lo que busca en segundos.</p>
 
-<h4>Documentación para el cliente</h4>
+<h3>Documentación para el cliente</h3>
 <p>Entregué PropuestaComercial.docx y ManualCliente.docx con instrucciones paso a paso para que el cliente gestione su catálogo de forma autónoma.</p>
+
+<h2>Para seguir</h2>
+
+<p>Si dudás entre un catálogo como este y una tienda con carrito, los comparo en <a href="/catalogo-whatsapp-o-tienda-online/">Catálogo con WhatsApp o tienda online</a>.</p>

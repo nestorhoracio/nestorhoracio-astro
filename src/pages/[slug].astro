@@ -38,7 +38,10 @@ const related =
             b.data.date.getTime() - a.data.date.getTime(),
         )
         .slice(0, 3)
-    : [];
+    : (await getCollection("portfolio"))
+        .filter((p) => p.id !== entry.id)
+        .sort((a, b) => a.data.order - b.data.order)
+        .slice(0, 3);
 
 const pageTitle = kind === "portfolio" && entry.data.seoTitle ? entry.data.seoTitle : entry.data.title;
 
@@ -105,7 +108,7 @@ const jsonLd =
     <aside class="post-entry__next">
       {related.length > 0 && (
         <>
-          <h2>Seguí leyendo</h2>
+          <h2>{kind === "blog" ? "Seguí leyendo" : "Otros trabajos"}</h2>
           <ul>
             {related.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a></li>)}
           </ul>

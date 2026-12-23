@@ -34,3 +34,7 @@ cover: "./jesus-es-el-camino.jpg"
 <h2>La etapa anterior en WordPress</h2>
 
 <p>Antes de pasar a Astro, saqué el sitio de Divi: construí un tema FSE a medida, 12 bloques Gutenberg propios y un plugin que migró 58 posts al formato nativo de WordPress. Cómo fue el paso siguiente lo cuento en <a href="/migrar-wordpress-a-astro/">cómo migro un sitio de WordPress a Astro</a>.</p>
+
+<h2>Para seguir</h2>
+
+<p>El paso a paso está en <a href="/migrar-wordpress-a-astro/">cómo migro un sitio de WordPress a Astro</a>. Si querés hacer lo mismo con el tuyo, mirá el servicio de <a href="/migracion-wordpress-astro/">migración de WordPress a Astro</a>.</p>

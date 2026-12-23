@@ -16,11 +16,15 @@ cover: "./barraca-hefesto.jpg"
 
 <h2>La solución</h2>
 
-<h4>Calculadora de materiales</h4>
+<h3>Calculadora de materiales</h3>
 <p>Desarrollé una calculadora interactiva que permite estimar cantidades de chapas, ladrillos y pintura según las medidas ingresadas. Es el único diferencial de este tipo en barracas del interior de Uruguay.</p>
 
-<h4>Asistente IA</h4>
+<h3>Asistente IA</h3>
 <p>Integré un asistente con Claude API (Anthropic) que responde consultas de los clientes y arma mensajes de WhatsApp listos para enviar, reduciendo la fricción en el proceso de contacto.</p>
 
-<h4>Dark mode y diseño</h4>
+<h3>Dark mode y diseño</h3>
 <p>Sitio con dark mode persistente, paleta fucsia y amarilla, 7 secciones completas: Servicios, Calculadora, Alquiler, Galería, Nosotros, Contacto y mapa de Google.</p>
+
+<h2>Para seguir</h2>
+
+<p>Este sitio está hecho en Astro. Cuándo conviene Astro y cuándo WordPress lo explico en <a href="/wordpress-o-astro-para-agencias/">WordPress o Astro: cuál le conviene al cliente de tu agencia</a>.</p>

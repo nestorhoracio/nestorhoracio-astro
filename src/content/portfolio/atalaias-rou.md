@@ -16,11 +16,11 @@ cover: "./atalaias-rou.png"
 
 <h2>La solución</h2>
 
-<h4>Portal de radios en vivo</h4>
+<h3>Portal de radios en vivo</h3>
 <p>Página propia por cada una de las 20 radios (con su SEO y JSON-LD RadioStation), aunque la reproducción sigue centralizada en la home. Agregar una radio nueva es tan simple como sumar una entrada a un archivo de datos — la tarjeta y la página se generan solas.</p>
 
-<h4>Dos subsitios, dos idiomas</h4>
+<h3>Dos subsitios, dos idiomas</h3>
 <p>Subweb de Uruguay (español) y de Brasil (portugués), cada una con su propio esquema de contenido — declaración de fe, historia, horarios y noticias — editable desde archivos de datos y content collections sin tocar el diseño.</p>
 
-<h4>Sección institucional</h4>
+<h3>Sección institucional</h3>
 <p>Presentación, historia, misión, visión, valores, áreas de trabajo, organigrama y fundamento bíblico del ministerio, con los pastores mundiales, nacionales y regionales.</p>

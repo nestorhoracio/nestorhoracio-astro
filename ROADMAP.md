@@ -1,6 +1,10 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-12-19, sesión 28)
+## Estado actual (2026-12-23, sesión 29)
+
+**Casos enlazados (semana 3 del plan de posicionamiento).** Barraca Hefesto, Mimosos y Jesús es el Camino enlazan al artículo o servicio relacionado, y todos los casos cierran con "Otros trabajos". Los subtítulos de los casos pasaron de `h4` a `h3` para no saltear niveles.
+
+## Estado anterior (2026-12-19, sesión 28)
 
 **Página `/migracion-wordpress-astro/` publicada** (commit `2e8cd14`, deploy OK): voz de "tú", un solo caso real más este sitio, enlazada desde `/marca-blanca/` y desde el artículo `migrar-wordpress-a-astro`. El sitemap ahora lleva `lastmod` solo en los artículos del blog, con la fecha real del frontmatter. Es la semana 2 del plan de posicionamiento.
 
@@ -74,7 +78,7 @@ Agosto y septiembre (sesiones 1 a 15): ver el resumen al final del changelog.
 
 ## Próximo (en orden sugerido)
 
-**Plan de posicionamiento (desde la sesión 28):** sigue la semana 3 (convertir Hefesto, Mimosos y Jesús es el Camino en casos enlazados), después la semana 4 (local y reseñas) y, desde enero, 2 artículos por mes. Hacia el 22/12, revisar en Search Console si entraron a Google `/marca-blanca/`, `/migracion-wordpress-astro/`, `/blog/` y los 4 artículos nuevos de la sesión 26.
+**Plan de posicionamiento (desde la sesión 28):** semana 3 hecha el 23/12 (casos enlazados); sigue la semana 4 (local y reseñas) y, desde enero, 2 artículos por mes. Hacia el 22/12, revisar en Search Console si entraron a Google `/marca-blanca/`, `/migracion-wordpress-astro/`, `/blog/` y los 4 artículos nuevos de la sesión 26.
 
 **Actualizar el isotipo en `public/images/og/og-default.png`** (sesión 24): la imagen que se ve al compartir el sitio conserva el isotipo viejo con bisel, dentro de una placa blanca.
 
