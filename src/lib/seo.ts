@@ -63,7 +63,6 @@ export function professionalServiceSchema() {
     telephone: "+59899474094",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "18 de Julio 1282",
       addressLocality: "Paso de los Toros",
       addressRegion: "Tacuarembó",
       addressCountry: "UY",
