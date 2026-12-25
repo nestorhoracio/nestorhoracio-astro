@@ -48,6 +48,48 @@ const about = [
     text: "No trabajo con recetas. Cada proyecto arranca pensando en el cliente, su negocio y sus objetivos. Me encargo de todo el proceso — diseño, desarrollo, deploy, seguridad, SEO y mantenimiento — para que vos solo te preocupes por tu negocio.",
   },
 ];
+
+const steps = [
+  {
+    title: "Me contás tu proyecto",
+    text: "Escribime por WhatsApp o por el formulario y contame sobre tu negocio y lo que querés lograr.",
+  },
+  {
+    title: "Acordamos alcance, plazo y precio",
+    text: "Antes de empezar, dejamos definido qué incluye el trabajo, en qué plazo y a qué precio.",
+  },
+  {
+    title: "Diseño y construyo tu sitio",
+    text: "Lo armo a medida, con WordPress FSE, Divi o Astro según lo que tu proyecto requiera.",
+  },
+  {
+    title: "Publicación y mantenimiento",
+    text: "Me encargo de publicarlo, con su seguridad y SEO técnico, y te entrego un manual de edición. Si querés, después me ocupo del mantenimiento.",
+  },
+];
+
+const faqs = [
+  {
+    q: "¿Trabajás con negocios de todo Uruguay?",
+    a: "Sí. Trabajo desde Uruguay para todo el país y Latinoamérica.",
+  },
+  {
+    q: "¿WordPress o Astro?",
+    a: "WordPress si vas a editar mucho el sitio. Astro si la prioridad es la velocidad y el contenido cambia poco. Lo vemos según tu proyecto.",
+  },
+  {
+    q: "¿Hacés tiendas online?",
+    a: "Sí, con WooCommerce, con un panel para que cargues productos y precios y sigas los pedidos.",
+  },
+  {
+    q: "¿Te ocupás del mantenimiento?",
+    a: "Sí. Hay un mantenimiento mensual opcional, con actualizaciones, backups automáticos, seguridad, caché y performance.",
+  },
+  {
+    q: "¿Mi sitio va a aparecer en Google?",
+    a: "Trabajo el SEO técnico y la velocidad para que Google pueda encontrarlo y leerlo. No puedo prometer una posición: depende también del contenido y de la competencia.",
+  },
+];
 ---
 
 <Layout
@@ -58,7 +100,8 @@ const about = [
   <main>
     <section class="section hero">
       <div class="section__inner">
-        <h1>Néstor Horacio Díaz</h1>
+        <p class="hero__name">Néstor Horacio Díaz</p>
+        <h1>Diseño web y tiendas online desde Uruguay</h1>
         <h2>Sitios web y tiendas online hechos para tu negocio, no para todos los negocios.</h2>
         <p>Diseñador y desarrollador web freelance en Uruguay. Sitios a medida con WordPress y Astro, y tiendas online con WooCommerce, para negocios que quieren crecer, en todo el país y Latinoamérica.</p>
         <div class="hero__cta">
@@ -109,6 +152,34 @@ const about = [
         <div class="section--why">
           <h3>¿Por qué trabajar conmigo?</h3>
           <p>Tengo formación en Administración de Empresas — eso significa que entiendo tu negocio antes de escribir una línea de código. No te vendo tecnología por la tecnología: te construyo una herramienta que resuelve un problema real y genera resultados medibles.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-trabajo" class="section">
+      <div class="section__inner">
+        <h2>Cómo trabajo</h2>
+        <ol class="steps-grid">
+          {steps.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="preguntas-frecuentes" class="section">
+      <div class="section__inner">
+        <h2>Preguntas frecuentes</h2>
+        <div class="faq-list">
+          {faqs.map((faq) => (
+            <div>
+              <h3>{faq.q}</h3>
+              <p>{faq.a}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

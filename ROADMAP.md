@@ -1,6 +1,10 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-12-23, sesión 29)
+## Estado actual (2026-12-25, sesión 30)
+
+**Cambios en el home, commit y push aprobados.** H1 nuevo, "Agencias" en el menú y secciones "Cómo trabajo" y "Preguntas frecuentes" (ver changelog). Probados en local antes de publicar.
+
+## Estado anterior (2026-12-23, sesión 29)
 
 **Casos enlazados (semana 3 del plan de posicionamiento).** Barraca Hefesto, Mimosos y Jesús es el Camino enlazan al artículo o servicio relacionado, y todos los casos cierran con "Otros trabajos". Los subtítulos de los casos pasaron de `h4` a `h3` para no saltear niveles.
 
@@ -103,6 +107,13 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2026-12-25 — H1, menú "Agencias", "Cómo trabajo" y preguntas frecuentes en el home
+
+- H1: "Diseño web y tiendas online desde Uruguay"; el nombre pasa a texto chico arriba. `title` y `description` sin cambios.
+- Menú (desktop y celular): "Agencias" → `/marca-blanca/`, antes de "Contacto".
+- Secciones nuevas después de Servicios: "Cómo trabajo" (4 pasos) y "Preguntas frecuentes" (5). Sin `faqSchema` en el home por decisión del usuario (Google ya no muestra ese resultado enriquecido); las páginas que lo tienen no se tocaron.
+- Ajustes de `header.css`: la píldora del nav entra en el header de 50px (800–980px) y el menú de celular ya no recorta el último ítem (`max-height` 460px; si se agrega otro, revisarlo).
 
 ### 2026-12-19 — Orden de GitHub y del ROADMAP
 

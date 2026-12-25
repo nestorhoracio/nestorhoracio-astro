@@ -118,7 +118,7 @@
 }
 
 .nh-mobile-menu.is-open {
-  max-height: 400px;
+  max-height: 460px;
 }
 
 .nh-mobile-menu ul {
@@ -193,5 +193,14 @@ body {
 
   body {
     padding-top: 50px;
+  }
+
+  /* La píldora del nav (desde 800px) tiene que entrar en los 50px de alto */
+  .nh-nav {
+    padding-block: 0.25rem;
+  }
+
+  .nh-nav a {
+    padding-block: 0.3rem;
   }
 }

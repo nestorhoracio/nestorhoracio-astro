@@ -56,6 +56,13 @@ body.dark-mode .hero::before {
   }
 }
 
+.hero .hero__name {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
 .hero h1 {
   margin-bottom: 0.5rem;
 }
@@ -221,6 +228,74 @@ body.dark-mode .hero::before {
   text-align: center;
   max-width: 700px;
   margin: 0 auto;
+}
+
+/* Cómo trabajo — 4 pasos numerados */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.steps-grid li {
+  counter-increment: paso;
+}
+
+.steps-grid li::before {
+  content: counter(paso);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 0.75rem;
+  border: 2px solid var(--color-primario);
+  border-radius: 50%;
+  font-family: 'Blinker', sans-serif;
+  font-weight: 600;
+  color: var(--titulares);
+}
+
+@media (max-width: 980px) {
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.steps-grid h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.steps-grid p {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* Preguntas frecuentes */
+.faq-list {
+  max-width: 700px;
+  margin: 2rem auto 0;
+}
+
+.faq-list h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.faq-list p {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
 }
 
 /* Sobre mí */
