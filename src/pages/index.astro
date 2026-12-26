@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import { websiteSchema, professionalServiceSchema } from "../lib/seo";
 import foto from "../assets/nestor-horacio.webp";
+import tiendaDemo from "../assets/tienda-demo.jpg";
 import "../styles/home.css";
 
 const portfolio = (await getCollection("portfolio")).sort((a, b) => a.data.order - b.data.order);
@@ -184,6 +185,16 @@ const faqs = [
               <p>{item.text}</p>
             </div>
           ))}
+        </div>
+        <div class="shop-demo">
+          <a class="shop-demo__img" href="https://tienda.nestorhoracio.com/" target="_blank" rel="noopener">
+            <Image src={tiendaDemo} alt="Portada de la tienda demo de ropa y calzado" width={520} height={324} densities={[1, 2]} />
+          </a>
+          <div>
+            <h3>Mirá una tienda funcionando</h3>
+            <p>Armé una tienda de demostración de ropa y calzado, con envío por zona, retiro en el local y pago con tarjeta o contra entrega. Los productos son de ejemplo y los pagos son de prueba.</p>
+            <a class="btn btn--outline" href="https://tienda.nestorhoracio.com/" target="_blank" rel="noopener">Ver la tienda demo</a>
+          </div>
         </div>
         <p class="shop__cta">
           <a class="btn" href="https://wa.me/59899474094?text=Hola%20N%C3%A9stor%2C%20quiero%20contarte%20qu%C3%A9%20vendo%20para%20armar%20mi%20tienda%20online." target="_blank" rel="noopener">Contame qué vendés</a>

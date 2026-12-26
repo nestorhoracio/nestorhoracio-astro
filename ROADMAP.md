@@ -119,7 +119,8 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 ### 2026-12-26 (sesión 32) — Foto en "Sobre mí" y sección de tiendas online
 
 - Foto en `src/assets/nestor-horacio.webp` (servida con `astro:assets`, recorte 4:5) y bio reescrita en primera persona.
-- Sección nueva `#tiendas-online` después de Servicios, con CTA por WhatsApp, y botón "Tiendas online" en el hero. La tarjeta de WooCommerce de Servicios se mantiene. Sin ítem nuevo en el menú y sin enlazar `tienda.nestorhoracio.com` (es de prueba).
+- Sección nueva `#tiendas-online` después de Servicios, con CTA por WhatsApp, y botón "Tiendas online" en el hero. La tarjeta de WooCommerce de Servicios se mantiene. Sin ítem nuevo en el menú y sin enlazar `tienda.nestorhoracio.com` (cambiado el mismo día, ver abajo).
+- Después, por decisión de NH: la sección muestra la tienda demo con captura y enlace, aclarando que los productos son de ejemplo y los pagos de prueba.
 
 ### 2026-12-25 (sesión 31) — Hosting y dominios
 

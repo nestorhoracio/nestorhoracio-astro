@@ -339,6 +339,38 @@ body.dark-mode .hero::before {
 }
 
 /* Tiendas online */
+.shop-demo {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.shop-demo__img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-primario);
+  border-radius: 12px;
+}
+
+.shop-demo h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.shop-demo p {
+  color: var(--texto-suave);
+}
+
+@media (max-width: 800px) {
+  .shop-demo {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
 .shop__cta {
   text-align: center;
   margin: 2rem 0 0;
