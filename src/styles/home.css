@@ -299,10 +299,49 @@ body.dark-mode .hero::before {
 }
 
 /* Sobre mí */
-.about-bio {
+.about-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  max-width: 850px;
+  margin: 2rem auto 3rem;
+}
+
+.about-intro__foto {
+  width: 280px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px;
+  border: 1px solid var(--color-primario);
+  flex-shrink: 0;
+}
+
+.about-intro__saludo {
+  font-family: 'Blinker', sans-serif;
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: var(--titulares);
+}
+
+@media (max-width: 700px) {
+  .about-intro {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .about-intro__foto {
+    width: min(260px, 100%);
+  }
+}
+
+/* Tiendas online */
+.shop__cta {
   text-align: center;
-  max-width: 700px;
-  margin: 0 auto 2.5rem;
+  margin: 2rem 0 0;
 }
 
 .about-grid {

@@ -1,6 +1,10 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-12-25, sesión 31)
+## Estado actual (2026-12-26, sesión 32)
+
+**Home más personal y con más peso en tiendas online**: foto de Néstor en "Sobre mí" y sección `#tiendas-online` (ver changelog). Probado en local antes de publicar.
+
+## Estado anterior (2026-12-25, sesión 31)
 
 **Página `/hosting-y-dominios/` con enlace de afiliado de HostingMontevideo**, ítem "Hosting" en el menú y evento `hosting_click` (ver changelog). Probada en local. La Política de Privacidad ya menciona los enlaces de afiliado (texto aprobado). Pendiente: enlace de Netuy (en trámite).
 
@@ -111,6 +115,11 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2026-12-26 (sesión 32) — Foto en "Sobre mí" y sección de tiendas online
+
+- Foto en `src/assets/nestor-horacio.webp` (servida con `astro:assets`, recorte 4:5) y bio reescrita en primera persona.
+- Sección nueva `#tiendas-online` después de Servicios, con CTA por WhatsApp, y botón "Tiendas online" en el hero. La tarjeta de WooCommerce de Servicios se mantiene. Sin ítem nuevo en el menú y sin enlazar `tienda.nestorhoracio.com` (es de prueba).
 
 ### 2026-12-25 (sesión 31) — Hosting y dominios
 

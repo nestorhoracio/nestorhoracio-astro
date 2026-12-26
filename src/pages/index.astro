@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import { websiteSchema, professionalServiceSchema } from "../lib/seo";
+import foto from "../assets/nestor-horacio.webp";
 import "../styles/home.css";
 
 const portfolio = (await getCollection("portfolio")).sort((a, b) => a.data.order - b.data.order);
@@ -31,6 +32,21 @@ const services = [
   {
     title: "SEO Técnico y Performance",
     text: "Optimizo tu sitio para que Google lo encuentre y tus visitantes no se vayan por la lentitud. Configuro Rank Math, Search Console, Google Analytics y todo lo necesario para que tu presencia online trabaje por vos las 24 horas.",
+  },
+];
+
+const shop = [
+  {
+    title: "Vos manejás el catálogo",
+    text: "Desde un panel cargás productos, fotos y precios, y seguís los pedidos. Te entrego un manual de edición.",
+  },
+  {
+    title: "La tienda es tuya",
+    text: "El dominio y el hosting van a tu nombre. Antes de empezar definimos medios de pago, envíos, plazo y precio.",
+  },
+  {
+    title: "No quedás solo",
+    text: "Si querés, después me ocupo del mantenimiento mensual: actualizaciones, backups, seguridad y performance.",
   },
 ];
 
@@ -107,6 +123,7 @@ const faqs = [
         <div class="hero__cta">
           <a class="btn" href="https://wa.me/59899474094?text=Hola%20N%C3%A9stor%2C%20vi%20tu%20sitio%20y%20quiero%20contarte%20sobre%20mi%20proyecto." target="_blank" rel="noopener">Hablemos por WhatsApp</a>
           <a class="btn btn--outline" href="#portfolio">Ver mi trabajo</a>
+          <a class="btn btn--outline" href="#tiendas-online">Tiendas online</a>
         </div>
         <div class="hero__stats">
           <div><strong>5</strong><span>proyectos reales</span></div>
@@ -156,6 +173,24 @@ const faqs = [
       </div>
     </section>
 
+    <section id="tiendas-online" class="section">
+      <div class="section__inner">
+        <h2>Tu tienda online con WooCommerce</h2>
+        <p class="section__lead">Tus productos en un sitio propio, con tu marca, además de lo que ya vendés por WhatsApp y redes.</p>
+        <div class="about-grid">
+          {shop.map((item) => (
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))}
+        </div>
+        <p class="shop__cta">
+          <a class="btn" href="https://wa.me/59899474094?text=Hola%20N%C3%A9stor%2C%20quiero%20contarte%20qu%C3%A9%20vendo%20para%20armar%20mi%20tienda%20online." target="_blank" rel="noopener">Contame qué vendés</a>
+        </p>
+      </div>
+    </section>
+
     <section id="como-trabajo" class="section">
       <div class="section__inner">
         <h2>Cómo trabajo</h2>
@@ -187,8 +222,22 @@ const faqs = [
     <section id="sobre-mi" class="section">
       <div class="section__inner">
         <h2>Sobre mí</h2>
-        <div class="about-bio">
-          <p>Soy Néstor Horacio Díaz, diseñador y desarrollador web freelance en Uruguay. Diseño y construyo sitios web que funcionan de verdad — rápidos, seguros y adaptados a las necesidades reales de cada negocio. También armo tiendas online.</p>
+        <div class="about-intro">
+          <Image
+            class="about-intro__foto"
+            src={foto}
+            alt="Néstor Horacio Díaz, desarrollador web"
+            width={320}
+            height={400}
+            fit="cover"
+            position="top"
+            densities={[1, 2]}
+          />
+          <div>
+            <p class="about-intro__saludo">¡Hola! Soy Néstor.</p>
+            <p>Vivo en Paso de los Toros, Uruguay, y trabajo como diseñador y desarrollador web freelance. Diseño y construyo sitios web y tiendas online rápidos, seguros y adaptados a cada negocio.</p>
+            <p>Cuando me escribís, hablás conmigo: la misma persona que diseña, programa y después mantiene tu sitio.</p>
+          </div>
         </div>
         <div class="about-grid">
           {about.map((item) => (
