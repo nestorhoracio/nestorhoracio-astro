@@ -153,7 +153,7 @@ function revokeAnalytics(): void {
   deleteGaCookies();
 }
 
-// Clics salientes (WhatsApp / redes / reseña). Se evalúa el consentimiento en
+// Clics salientes (afiliados / WhatsApp / redes / reseña). Se evalúa el consentimiento en
 // CADA clic: así, tras aceptar, se mide sin recargar; y antes de aceptar no se
 // encola nada en el dataLayer.
 function onTrackedClick(event: MouseEvent): void {
@@ -164,6 +164,17 @@ function onTrackedClick(event: MouseEvent): void {
   if (!link) return;
 
   const href = link.href;
+
+  // Enlaces de afiliado: se reconocen por rel="sponsored", así un proveedor
+  // nuevo se mide sin tocar este archivo.
+  if (link.relList.contains("sponsored")) {
+    w.gtag("event", "hosting_click", {
+      link_url: href,
+      link_text: link.textContent?.trim().slice(0, 100) || "",
+      page_path: window.location.pathname,
+    });
+    return;
+  }
 
   if (href.includes("wa.me") || href.includes("api.whatsapp.com")) {
     w.gtag("event", "whatsapp_click", {

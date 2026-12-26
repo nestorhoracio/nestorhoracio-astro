@@ -1,6 +1,10 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-12-25, sesión 30)
+## Estado actual (2026-12-25, sesión 31)
+
+**Página `/hosting-y-dominios/` con enlace de afiliado de HostingMontevideo**, ítem "Hosting" en el menú y evento `hosting_click` (ver changelog). Probada en local. La Política de Privacidad ya menciona los enlaces de afiliado (texto aprobado). Pendiente: enlace de Netuy (en trámite).
+
+## Estado anterior (2026-12-25, sesión 30)
 
 **Cambios en el home, commit y push aprobados.** H1 nuevo, "Agencias" en el menú y secciones "Cómo trabajo" y "Preguntas frecuentes" (ver changelog). Probados en local antes de publicar.
 
@@ -107,6 +111,14 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2026-12-25 (sesión 31) — Hosting y dominios
+
+- Nueva `/hosting-y-dominios/`: proveedores en el arreglo `providers` de la página, aviso de afiliado arriba de los enlaces, `rel="sponsored noopener"`, sin precios.
+- "Hosting" en el menú y "Hosting y dominios" en el footer.
+- Evento GA4 `hosting_click` en `consent.ts`.
+- Política de Privacidad: apartado "Enlaces de afiliado" y fecha al 25/12.
+- `header.css`: con 8 ítems, a 800px el menú se partía en dos filas y ocultaba el logo, y en celular se recortaba "Contacto". Menos aire entre 800 y 980px y menú móvil de hasta 520px con desplazamiento. Verificado a 375, 800, 980 y 1200px en claro y oscuro.
 
 ### 2026-12-25 — H1, menú "Agencias", "Cómo trabajo" y preguntas frecuentes en el home
 

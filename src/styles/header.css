@@ -76,6 +76,18 @@
   }
 }
 
+/* Entre 800 y 980px los 8 ítems solo entran con menos aire */
+@media (min-width: 800px) and (max-width: 980px) {
+  .nh-nav ul {
+    gap: 0;
+  }
+
+  .nh-nav a {
+    padding-inline: 0.55rem;
+    font-size: 0.9rem;
+  }
+}
+
 /* Botón hamburguesa — solo mobile */
 .nh-menu-toggle {
   display: flex;
@@ -118,7 +130,9 @@
 }
 
 .nh-mobile-menu.is-open {
-  max-height: 460px;
+  /* Con 8 ítems mide unos 480px; en pantallas bajas se desplaza */
+  max-height: min(520px, calc(100vh - 50px));
+  overflow-y: auto;
 }
 
 .nh-mobile-menu ul {

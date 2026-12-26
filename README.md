@@ -65,6 +65,9 @@ nestorhoracio-astro/
         ├── index.astro                    # home one-pager (hero + #portfolio + #diseno-web + #sobre-mi)
         ├── blog/index.astro               # hub del blog
         ├── [slug].astro                   # plantilla plana para posts de blog Y proyectos de portfolio
+        ├── marca-blanca/index.astro       # página para agencias
+        ├── migracion-wordpress-astro/index.astro
+        ├── hosting-y-dominios/index.astro # enlaces de afiliado (arreglo `providers`)
         ├── contacto/index.astro           # formulario (POST a /contact.php)
         ├── politica-de-privacidad/index.astro
         └── 404.astro

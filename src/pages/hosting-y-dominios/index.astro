@@ -1,0 +1,43 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/marca-blanca.css";
+
+const title = "Hosting y dominios para tu web en Uruguay | NH";
+const description =
+  "Proveedores de hosting y dominios que recomiendo para tu web. Lo contratás a tu nombre y yo te ayudo a configurarlo.";
+
+// Enlaces de afiliado. Para sumar un proveedor, agregar un objeto.
+const providers = [
+  {
+    name: "HostingMontevideo",
+    text: "Proveedor uruguayo de hosting y dominios.",
+    href: "https://clientes.hostingmontevideo.com/aff.php?aff=441",
+  },
+];
+const wa =
+  "https://wa.me/59899474094?text=" +
+  encodeURIComponent("Hola Néstor, quiero consultarte por hosting y dominio para mi web.");
+---
+
+<Layout title={title} description={description}>
+  <main class="mb">
+    <h1>Hosting y dominios</h1>
+    <p class="mb__lead">Tu web necesita un nombre y un lugar donde estar. Las dos cosas van a tu nombre.</p>
+    <p>El dominio es tu dirección en internet y el hosting es el servidor donde se guarda el sitio. Contratalos con tus datos y tu forma de pago: así son tuyos, aunque mañana cambies de desarrollador.</p>
+
+    <h2>Proveedores que recomiendo</h2>
+    <p><small>Son enlaces de afiliado: si contratás desde acá, el proveedor me paga una comisión.</small></p>
+    {providers.map((p) => (
+      <div class="mb__faq">
+        <h3>{p.name}</h3>
+        <p>{p.text}</p>
+        <p><a class="btn" href={p.href} target="_blank" rel="sponsored noopener">Ver planes en {p.name}</a></p>
+      </div>
+    ))}
+
+    <div class="mb__cta">
+      <p><strong>¿No sabés qué plan elegir?</strong> Contame qué web necesitás antes de contratar y lo vemos.</p>
+      <a class="btn" href={wa} target="_blank" rel="noopener">Escribime por WhatsApp</a>
+    </div>
+  </main>
+</Layout>
