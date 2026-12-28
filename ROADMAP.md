@@ -22,7 +22,7 @@
 
 ## Estado anterior (2026-12-25, sesión 31)
 
-**Página `/hosting-y-dominios/` con enlace de afiliado de HostingMontevideo**, ítem "Hosting" en el menú y evento `hosting_click` (ver changelog). Probada en local. La Política de Privacidad ya menciona los enlaces de afiliado (texto aprobado). Pendiente: enlace de Netuy (en trámite).
+**Página `/hosting-y-dominios/` con enlace de afiliado de HostingMontevideo**, ítem "Hosting" en el menú y evento `hosting_click` (ver changelog). Probada en local. La Política de Privacidad ya menciona los enlaces de afiliado (texto aprobado). El enlace de Netuy se sumó el 28/12 (sesión 34).
 
 ## Estado anterior (2026-12-25, sesión 30)
 
@@ -129,6 +129,11 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2026-12-28 (sesión 34) — Netuy en hosting y dominios, y contraste en el blog
+
+- Netuy (`aff=484`) como segundo proveedor afiliado en `/hosting-y-dominios/`; aviso y `rel="sponsored noopener"` sin cambios. Vista de celular (375px) probada en local, en claro y oscuro.
+- Antes, el mismo día: el contador de los filtros de `/blog/` deja de ser semitransparente en el botón activo (contraste, commit `b0dd506`).
 
 ### 2026-12-28 (sesión 34) — Antispam en el formulario
 - `contact.php`: control de origen, Turnstile, 3 segundos mínimos, acortadores (éxito fingido), máximo 2 enlaces y largos máximos.

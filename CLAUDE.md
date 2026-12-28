@@ -118,7 +118,7 @@ Relevado el 2026-08-17 a partir de capturas de pantalla (desktop + mobile devtoo
 
 ## Hosting y dominios (afiliados)
 
-- `/hosting-y-dominios/` (`src/pages/hosting-y-dominios/index.astro`, estilos de `marca-blanca.css`). Los proveedores se cargan en el arreglo `providers` de esa página: un objeto `{ name, text, href }` por proveedor. Hoy HostingMontevideo (afiliado `aff=441`); Netuy, en trámite.
+- `/hosting-y-dominios/` (`src/pages/hosting-y-dominios/index.astro`, estilos de `marca-blanca.css`). Los proveedores se cargan en el arreglo `providers` de esa página: un objeto `{ name, text, href }` por proveedor. Hoy HostingMontevideo (afiliado `aff=441`) y Netuy (`aff=484`).
 - El aviso de enlaces de afiliado y `rel="sponsored noopener"` se mantienen. Sin precios ni promesas sobre el proveedor.
 - `rel="sponsored"` es además lo que dispara `hosting_click` (ver "Analytics"): todo enlace de afiliado tiene que llevarlo.
 - El menú tiene 8 ítems y a 800px entra con poco margen: si se agrega otro, medir de nuevo (`header.css`).
