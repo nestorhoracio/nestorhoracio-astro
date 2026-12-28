@@ -1,11 +1,12 @@
 ---
 title: "Mimosos"
 seoTitle: "Catálogo web de ropa en Astro administrado desde Notion"
-summary: "Catálogo de ropa con CMS headless en Notion, buscador en tiempo real y asistente IA de regalo."
+summary: "Catálogo de ropa que el negocio actualiza por su cuenta, con buscador y un asistente que recomienda regalos."
 liveUrl: "https://mimosos.com.uy/"
 stack: "Astro · Notion API · Netlify Functions · Claude API (Haiku) · CSS puro · Bodoni Moda + Montserrat · Deploy automático desde GitHub"
 order: 4
 cover: "./mimosos.jpg"
+mobile: "./mimosos-celular.jpg"
 ---
 
 <p>Sitio web con catálogo digital para tienda de ropa infantil y familiar en Paso de los Toros, Uruguay.</p>

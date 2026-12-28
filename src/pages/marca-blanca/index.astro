@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "../../lib/seo";
 import PageHero from "../../components/PageHero.astro";
 import { Image } from "astro:assets";
+import foto from "../../assets/nestor-horacio.webp";
 import "../../styles/marca-blanca.css";
 
 const title = "Desarrollo web en marca blanca para agencias | NH";
@@ -45,12 +46,6 @@ const situaciones = [
   { title: "Tu equipo está lleno", text: "Me sumas para un proyecto puntual, sin contratar a nadie." },
   { title: "Tu cliente necesita que alguien la cuide", text: "Puedo encargarme del mantenimiento mensual: actualizaciones, backups, seguridad y performance." },
 ];
-const entregas = [
-  { title: "Sin mi firma", text: "Tu cliente no tiene por qué saber que trabajé yo. Puedo entregar sin ningún crédito mío." },
-  { title: "Manual de edición", text: "Te entrego el sitio con un manual de edición." },
-  { title: "Acordado antes de empezar", text: "Alcance, plazo y precio definidos, con pago por etapas." },
-];
-
 const faqs = [
   { q: "¿Mi cliente va a saber que trabajas tú?", a: "No, salvo que tú quieras. Puedo entregar sin ningún crédito mío." },
   { q: "¿Trabajas con mi diseño?", a: "Sí. Puedo partir de tu diseño o de referencias." },
@@ -69,7 +64,10 @@ const faqs = [
   <main id="contenido">
     <PageHero title="Desarrollo web en marca blanca para agencias" crumbs={crumbs}>
       <p class="mb__claim">Tú vendes el sitio. Yo lo construyo y lo mantengo, bajo tu marca.</p>
-      <p>Soy Néstor Horacio, desarrollador web freelance desde 2020. Trabajo desde Uruguay con agencias de marketing, redes y branding que no quieren decirle que no a un cliente que les pide una web. Hablas directo conmigo, sin intermediarios.</p>
+      <div class="mb__quien">
+        <Image class="mb__avatar" src={foto} alt="Néstor Horacio Díaz" width={88} height={88} fit="cover" position="top" densities={[1, 2]} loading="eager" />
+        <p>Soy Néstor Horacio, desarrollador web freelance desde 2020. Trabajo desde Uruguay con agencias de marketing, redes y branding que no quieren decirle que no a un cliente que les pide una web. Hablas directo conmigo, sin intermediarios.</p>
+      </div>
       <p class="mb__botones">
         <a class="btn btn--amber" href={wa} target="_blank" rel="noopener">Escribirme por WhatsApp</a>
         <a class="btn btn--light" href="#trabajos">Ver trabajos</a>
@@ -94,12 +92,6 @@ const faqs = [
         {steps.map((s) => <li data-reveal><strong>{s.title}</strong>{s.text}</li>)}
       </ol>
 
-      <h2>Qué recibes</h2>
-      <div class="mb__grid">
-        {entregas.map((x) => (
-          <div class="mb__card" data-reveal><h3>{x.title}</h3><p>{x.text}</p></div>
-        ))}
-      </div>
       <p>Si el cliente ya tiene un WordPress, también migro sitios a Astro: <a href="/migracion-wordpress-astro/">migración de WordPress a Astro</a>.</p>
 
       <h2 id="trabajos">Trabajos</h2>

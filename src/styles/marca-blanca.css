@@ -47,6 +47,9 @@
 /* /marca-blanca/: versión ancha con tarjetas */
 .mb--wide { max-width: 960px; }
 .mb .mb__claim, .page-hero p.mb__claim { color: var(--color-acento); font-size: 1.5rem; line-height: 1.4; }
+.mb__quien { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; }
+.mb__avatar { flex-shrink: 0; width: 88px; height: 88px; border-radius: 50%; border: 2px solid var(--color-acento); object-fit: cover; object-position: top; }
+@media (max-width: 600px) { .mb__quien { flex-direction: column; align-items: flex-start; gap: 0.75rem; } }
 .mb__botones { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
 
 .mb__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }

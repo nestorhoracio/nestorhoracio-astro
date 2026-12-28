@@ -1,11 +1,12 @@
 ---
 title: "Jesús es el Camino"
 seoTitle: "Migración de WordPress a Astro para el sitio de una iglesia"
-summary: "Sitio de iglesia migrado de WordPress a Astro, con podcast semanal, mismas URLs y alojado en Cloudflare."
+summary: "Sitio de iglesia con podcast semanal, pasado de WordPress a Astro sin perder sus direcciones."
 liveUrl: "https://jesuseselcamino.uy/"
 stack: "Astro · Content Collections · Cloudflare Pages · Web3Forms · Google Analytics 4 · YouVersion Platform"
 order: 5
 cover: "./jesus-es-el-camino.jpg"
+mobile: "./jesus-es-el-camino-celular.jpg"
 ---
 
 <p>Sitio web completo para una iglesia evangélica de Paso de los Toros, Uruguay. Lo llevé en dos etapas: primero de Divi a WordPress con tema propio, y después de WordPress a Astro, que es como funciona hoy.</p>

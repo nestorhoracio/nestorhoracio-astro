@@ -19,27 +19,27 @@ const recientes = (await getPosts()).slice(0, 3);
 const services = [
   {
     title: "Diseño y Desarrollo Web a Medida.",
-    text: "Construyo sitios web profesionales adaptados a las necesidades reales de tu negocio. Trabajo con WordPress FSE, Astro y Divi según lo que cada proyecto requiera — sin soluciones de copia y pega.",
+    text: "Hago tu sitio a partir de lo que tu negocio necesita, con buen diseño y fácil de usar desde el celular. Sin plantillas de copia y pega.",
   },
   {
     title: "Tiendas online con WooCommerce",
-    text: "Armo tu tienda para vender por internet, con un panel para que cargues productos y precios y sigas los pedidos. Acordamos alcance, plazo y precio antes de empezar.",
+    text: "Vendé por internet con tu propia tienda: cargás productos y precios, y seguís los pedidos desde un panel.",
     cta: {
       label: "Consultame por WhatsApp",
       href: "https://wa.me/59899474094?text=Hola%20N%C3%A9stor%2C%20quiero%20consultarte%20por%20una%20tienda%20online.",
     },
   },
   {
-    title: "Integraciones con Inteligencia Artificial",
-    text: "Integro asistentes IA en tus sitios web — chatbots que responden preguntas de tus clientes, calculadoras inteligentes, catálogos con recomendaciones automáticas. Todo conectado a tu negocio real, no a respuestas genéricas.",
+    title: "Asistentes con Inteligencia Artificial",
+    text: "Un asistente en tu sitio que responde consultas, calcula materiales o recomienda productos con la información de tu negocio.",
   },
   {
     title: "Mantenimiento y Seguridad",
-    text: "Un sitio web necesita cuidado constante. Me encargo de las actualizaciones, backups automáticos, seguridad, caché y performance para que vos te concentres en tu negocio y no en la tecnología.",
+    text: "Actualizo tu sitio, hago copias de respaldo y cuido su seguridad para que vos te ocupes de tu negocio.",
   },
   {
-    title: "SEO Técnico y Performance",
-    text: "Optimizo tu sitio para que Google lo encuentre y tus visitantes no se vayan por la lentitud. Configuro Rank Math, Search Console, Google Analytics y todo lo necesario para que tu presencia online trabaje por vos las 24 horas.",
+    title: "SEO Técnico y Velocidad",
+    text: "Preparo tu sitio para que cargue rápido y Google pueda encontrarlo, y mido las visitas para saber qué funciona.",
   },
 ];
 
@@ -58,21 +58,6 @@ const shop = [
   },
 ];
 
-const about = [
-  {
-    title: "Lo que uso para construir",
-    text: "Trabajo con WordPress FSE y Divi para sitios que necesitan un panel de administración potente, y con Astro para sitios estáticos ultrarrápidos con deploy automático. Según el proyecto elijo la herramienta correcta, no la que más conozco.",
-  },
-  {
-    title: "Inteligencia Artificial integrada",
-    text: "Integro la API de Claude (Anthropic) en los proyectos que lo requieren — asistentes de atención al cliente, calculadoras inteligentes, catálogos con recomendaciones personalizadas y formularios de contacto potenciados con IA. La tecnología al servicio del negocio, no al revés.",
-  },
-  {
-    title: "Lo que me diferencia",
-    text: "No trabajo con recetas. Cada proyecto arranca pensando en el cliente, su negocio y sus objetivos. Me encargo de todo el proceso — diseño, desarrollo, deploy, seguridad, SEO y mantenimiento — para que vos solo te preocupes por tu negocio.",
-  },
-];
-
 const steps = [
   {
     title: "Me contás tu proyecto",
@@ -84,15 +69,13 @@ const steps = [
   },
   {
     title: "Diseño y construyo tu sitio",
-    text: "Lo armo a medida, con WordPress FSE, Divi o Astro según lo que tu proyecto requiera.",
+    text: "Lo armo a medida, con la herramienta que mejor le sirva a tu proyecto.",
   },
   {
     title: "Publicación y mantenimiento",
-    text: "Me encargo de publicarlo, con su seguridad y SEO técnico, y te entrego un manual de edición. Si querés, después me ocupo del mantenimiento.",
+    text: "Lo publico, con su seguridad y SEO técnico, y te entrego un manual de edición. Si querés, después me ocupo del mantenimiento.",
   },
 ];
-
-const stack = ["WordPress FSE", "Astro", "WooCommerce", "Divi", "Integraciones con IA", "SEO técnico"];
 
 // Trazos de 24x24, uno por servicio (mismo orden que `services`)
 const icons = [
@@ -110,15 +93,7 @@ const faqs = [
   },
   {
     q: "¿WordPress o Astro?",
-    a: "WordPress si vas a editar mucho el sitio. Astro si la prioridad es la velocidad y el contenido cambia poco. Lo vemos según tu proyecto.",
-  },
-  {
-    q: "¿Hacés tiendas online?",
-    a: "Sí, con WooCommerce, con un panel para que cargues productos y precios y sigas los pedidos.",
-  },
-  {
-    q: "¿Te ocupás del mantenimiento?",
-    a: "Sí. Hay un mantenimiento mensual opcional, con actualizaciones, backups automáticos, seguridad, caché y performance.",
+    a: "WordPress si vas a cambiar el contenido seguido. Astro si querés que cargue muy rápido y cambia poco. Lo vemos según tu proyecto.",
   },
   {
     q: "¿Mi sitio va a aparecer en Google?",
@@ -141,21 +116,22 @@ const faqs = [
     <section class="hero">
       <div class="hero__inner">
         <div class="hero__text">
-          <p class="hero__name">Néstor Horacio Díaz <span>· freelance desde 2020</span></p>
+          <div class="hero__who">
+            <Image class="hero__avatar" src={foto} alt="" width={72} height={72} fit="cover" position="top" densities={[1, 2]} loading="eager" />
+            <p class="hero__name">Néstor Horacio Díaz <span>· freelance desde 2020</span></p>
+          </div>
           <h1>Diseño web y tiendas online <em>desde Uruguay</em></h1>
           <p class="hero__tagline">Sitios web y tiendas online hechos para tu negocio, no para todos los negocios.</p>
-          <p class="hero__lead">Diseñador y desarrollador web freelance en Uruguay. Sitios a medida con WordPress y Astro, y tiendas online con WooCommerce, para negocios que quieren crecer, en todo el país y Latinoamérica.</p>
+          <p class="hero__lead">Diseñador y desarrollador web freelance en Uruguay. Hago sitios a medida con WordPress y Astro, y tiendas online con WooCommerce.</p>
           <div class="hero__cta">
             <a class="btn btn--amber" href={waLink("Hola Néstor, vi tu sitio y quiero contarte sobre mi proyecto.")} target="_blank" rel="noopener">Hablemos por WhatsApp</a>
             <a class="btn btn--light" href="#portfolio">Ver mi trabajo</a>
           </div>
           <p class="hero__more"><a href="#tiendas-online">¿Querés vender por internet? Mirá las tiendas online</a></p>
+          <p class="hero__more"><a href="/marca-blanca/">¿Tenés una agencia? Trabajo en marca blanca</a></p>
         </div>
         <Stage />
       </div>
-      <ul class="hero__stack" aria-label="Con qué trabajo">
-        {stack.map((s) => <li>{s}</li>)}
-      </ul>
     </section>
 
     <section id="portfolio" class="section">
@@ -183,9 +159,6 @@ const faqs = [
               <div class="work-card__body">
                 <h3><a href={`/${project.id}/`}>{project.data.title}</a></h3>
                 <p>{project.data.summary}</p>
-                <ul class="chips" aria-label="Tecnologías">
-                  {project.data.stack.split(" · ").slice(0, 3).map((t) => <li>{t}</li>)}
-                </ul>
                 <span class="work-card__go" aria-hidden="true">Ver el caso →</span>
               </div>
             </article>
@@ -211,7 +184,7 @@ const faqs = [
           ))}
           <div class="service-item service-item--why" data-reveal>
             <h3>¿Por qué trabajar conmigo?</h3>
-            <p>Tengo formación en Administración de Empresas — eso significa que entiendo tu negocio antes de escribir una línea de código. No te vendo tecnología por la tecnología: te construyo una herramienta que resuelve un problema real y genera resultados medibles.</p>
+            <p>Tengo formación en Administración de Empresas: primero entiendo tu negocio y después diseño. No te vendo tecnología por la tecnología.</p>
           </div>
         </div>
       </div>
@@ -297,14 +270,6 @@ const faqs = [
             <p>Vivo en Paso de los Toros, Uruguay, y trabajo como diseñador y desarrollador web freelance. Diseño y construyo sitios web y tiendas online rápidos, seguros y adaptados a cada negocio.</p>
             <p>Cuando me escribís, hablás conmigo: la misma persona que diseña, programa y después mantiene tu sitio.</p>
           </div>
-        </div>
-        <div class="about-grid">
-          {about.map((item) => (
-            <div data-reveal>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
-          ))}
         </div>
       </div>
     </section>

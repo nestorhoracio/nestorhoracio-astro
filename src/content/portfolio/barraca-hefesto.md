@@ -1,11 +1,12 @@
 ---
 title: "Barraca Hefesto"
 seoTitle: "Sitio web en Astro para una barraca de materiales"
-summary: "Sitio web para barraca de materiales con calculadora de materiales, asistente IA y dark mode."
+summary: "Sitio para una barraca de materiales, con calculadora de materiales, asistente con IA y modo oscuro."
 liveUrl: "https://hefesto.com.uy/"
 stack: "Astro · TypeScript · Netlify · lucide-astro · Claude API (Haiku) · CSS custom properties · Deploy automático desde GitHub"
 order: 1
 cover: "./barraca-hefesto.jpg"
+mobile: "./barraca-hefesto-celular.jpg"
 ---
 
 <p>Sitio web para barraca de materiales de construcción en Paso de los Toros, Uruguay.</p>

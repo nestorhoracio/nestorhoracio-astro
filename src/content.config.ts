@@ -34,6 +34,8 @@ const portfolio = defineCollection({
       stack: z.string(),
       order: z.number(),
       cover: image(),
+      // Captura en celular para la página del caso.
+      mobile: image().optional(),
     }),
 });
 

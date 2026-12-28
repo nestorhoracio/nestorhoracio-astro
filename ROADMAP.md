@@ -1,6 +1,10 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-12-28, sesión 34)
+## Estado actual (2026-12-28, sesión 37) — aprobado por NH y publicado
+
+**Portada más clara, foto en el hero y capturas en celular en los 5 casos** (ver changelog).
+
+## Estado anterior (2026-12-28, sesión 34)
 
 **Formulario de contacto protegido contra spam** (Turnstile, origen, tiempo mínimo, filtro de enlaces y largos; ver changelog). Probado en local con las claves de prueba. Pendiente: que NH mande un envío real desde producción.
 
@@ -129,6 +133,12 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2026-12-28 (sesión 37) — Portada más clara, foto en el hero y capturas en celular
+
+- Inicio: textos en lenguaje de cliente; foto en el hero y enlace a `/marca-blanca/`; se sacan la fila de tecnologías, las etiquetas de las tarjetas, las 3 subsecciones de "Sobre mí" y 2 preguntas frecuentes.
+- `/marca-blanca/`: foto junto a la presentación; se saca "Qué recibes".
+- Casos: campo opcional `mobile` en `portfolio` con la captura en celular; captura nueva de Jesús es el Camino.
 
 ### 2026-12-28 (sesión 36) — Imagen para compartir en JPG y en el feed
 

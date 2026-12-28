@@ -30,8 +30,10 @@
   margin: 0 auto;
 }
 
+.hero__who { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1rem; }
+.hero__avatar { width: 72px; height: 72px; flex-shrink: 0; border-radius: 50%; border: 2px solid var(--color-acento); object-fit: cover; object-position: top; }
 .hero__name {
-  margin: 0 0 0.75rem;
+  margin: 0;
   color: var(--color-acento);
   font-size: 0.95rem;
   font-weight: 600;
@@ -51,26 +53,9 @@
 .hero__tagline { margin: 0 0 0.75rem; color: var(--color-acento); font-size: 1.35rem; line-height: 1.4; }
 .hero__lead { margin: 0 0 1.75rem; color: #CCCCCC; font-size: 1.1rem; line-height: 1.7; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.hero__more + .hero__more { margin-top: 0.5rem; }
 .hero__more { margin: 1rem 0 0; font-size: 0.95rem; }
 .hero__more a { color: var(--color-acento); text-decoration: underline; text-underline-offset: 4px; }
-
-.hero__stack {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 2rem;
-  max-width: 1200px;
-  margin: 3rem auto 0;
-  padding: 1.25rem 0 0;
-  border-top: 1px solid rgb(255 255 255 / 0.12);
-  list-style: none;
-  color: #AAAAAA;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
 
 /* ---------- Secciones ---------- */
 .section { padding: 5rem 1.5rem; background-color: var(--bg-principal); }
@@ -131,8 +116,6 @@
 .work-card p { flex: 1; margin: 0 0 0.9rem; color: var(--texto-suave); font-size: 0.95rem; line-height: 1.6; }
 .work-card__go { margin-top: 0.9rem; color: var(--titulares); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
-.chips li { padding: 0 0.6rem; border: 1px solid rgb(31 114 104 / 0.4); border-radius: 999px; color: var(--texto-suave); font-size: 0.75rem; line-height: 1.9; }
 
 /* ---------- Servicios ---------- */
 .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 2.5rem; }
@@ -228,20 +211,18 @@
 .faq p { margin: 0; padding: 0 1.25rem 1.1rem; color: var(--texto-suave); font-size: 1rem; line-height: 1.7; }
 
 /* ---------- Sobre mí ---------- */
-.about-intro { display: flex; align-items: center; justify-content: center; gap: 3rem; max-width: 880px; margin: 2rem auto 3rem; }
+.about-intro { display: flex; align-items: center; justify-content: center; gap: 3rem; max-width: 880px; margin: 2rem auto 0; }
 .about-intro__marco { flex-shrink: 0; line-height: 0; }
 .about-intro__marco.relieve { border-width: 6px; border-radius: 18px; }
 .about-intro__foto { width: 280px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 12px; }
 .about-intro__saludo { color: var(--titulares); font-weight: 600; font-size: 1.6rem; }
-.about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.about-grid h3 { margin-bottom: 0.4rem; font-size: 1.35rem; }
-.about-grid p { color: var(--texto-suave); font-size: 1rem; line-height: 1.7; }
 
 /* ---------- Adaptación ---------- */
 @media (max-width: 980px) {
   .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 3rem; max-width: 640px; }
   .hero__text { text-align: center; }
   .hero__cta { justify-content: center; }
+  .hero__who { justify-content: center; text-align: left; }
   .work-card, .work-card:nth-child(-n + 2) { grid-column: span 3; }
   .work-card:last-child:nth-child(odd) { grid-column: 2 / span 4; }
   .services-grid { grid-template-columns: repeat(2, 1fr); }
@@ -250,7 +231,7 @@
 }
 
 @media (max-width: 800px) {
-  .shop-demo, .shop-points, .about-grid { grid-template-columns: 1fr; }
+  .shop-demo, .shop-points { grid-template-columns: 1fr; }
   .shop-demo__img { transform: none; }
 }
 
@@ -265,7 +246,6 @@
 @media (max-width: 480px) {
   .hero { padding-top: 2.5rem; }
   .hero__cta .btn { width: 100%; text-align: center; }
-  .hero__stack { gap: 0.25rem 1.25rem; font-size: 0.8rem; }
 }
 
 @media (min-width: 981px) and (max-width: 1100px) {

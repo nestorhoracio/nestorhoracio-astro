@@ -6,6 +6,7 @@ liveUrl: "https://atalaiasrou.netlify.app/"
 stack: "Astro · Content Collections · CSS Custom Properties · Fontsource (Montserrat + Lora self-hosted) · Netlify · Deploy automático desde GitHub"
 order: 6
 cover: "./atalaias-rou.png"
+mobile: "./atalaias-rou-celular.jpg"
 ---
 
 <p>Sitio web para Atalaias Rou / IMTF Uruguay y Brasil, un ministerio evangélico enfocado en la predicación del evangelio y la acción social.</p>

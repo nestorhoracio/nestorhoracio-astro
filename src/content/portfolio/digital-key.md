@@ -6,6 +6,7 @@ liveUrl: "https://digitalkey.academy"
 stack: "WordPress · Tema propio (dkey-theme) · Hotmart · MailerLite · Brevo · Rank Math"
 order: 7
 cover: "./digital-key.jpg"
+mobile: "./digital-key-celular.jpg"
 ---
 
 <p>Sitio web en español para México de una academia de educación financiera, con ebook a la venta y un curso anunciado como "Próximamente".</p>

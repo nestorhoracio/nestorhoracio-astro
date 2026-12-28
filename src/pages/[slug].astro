@@ -142,6 +142,13 @@ const compartir = [
           <Content />
         </div>
 
+        {kind === "portfolio" && entry.data.mobile && (
+          <figure class="post-entry__mobile">
+            <Image src={entry.data.mobile} alt={`${entry.data.title} visto desde un celular`} widths={[280, 390]} sizes="260px" />
+            <figcaption>Así se ve en el celular</figcaption>
+          </figure>
+        )}
+
         {kind === "portfolio" && (
           <p class="post-entry__meta"><strong>Stack tecnológico:</strong> {entry.data.stack}</p>
         )}
