@@ -2,7 +2,23 @@
 import { defineConfig } from 'astro/config';
 
 import sitemap from '@astrojs/sitemap';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+
+// El JPG del feed recién existe al terminar el build: ahí se anota su peso
+/** @type {import('astro').AstroIntegration} */
+const pesoEnRss = {
+  name: 'peso-en-rss',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const feed = new URL('rss.xml', dir);
+      const xml = readFileSync(feed, 'utf-8').replace(
+        /url="https:\/\/nestorhoracio\.com\/([^"]+)" type="image\/jpeg" length="0"/g,
+        (m, ruta) => m.replace('length="0"', `length="${statSync(new URL(ruta, dir)).size}"`),
+      );
+      writeFileSync(feed, xml);
+    },
+  },
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -28,6 +44,7 @@ export default defineConfig({
         return item;
       },
     }),
+    pesoEnRss,
   ],
   // assetsInlineLimit: 0 fuerza que Astro/Vite externalicen scripts y CSS
   // chicos en vez de embeberlos como <style>/<script> inline en el HTML.

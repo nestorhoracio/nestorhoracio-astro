@@ -130,6 +130,11 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 
 ## Changelog
 
+### 2026-12-28 (sesión 36) — Imagen para compartir en JPG y en el feed
+
+- La imagen `og:image` de artículos y proyectos sale en JPG (Instagram no acepta WebP), desde `src/lib/og.ts`. La portada visible sigue en WebP.
+- Cada ítem de `rss.xml` lleva `<enclosure>` con ese JPG; el peso lo completa el paso `peso-en-rss` de `astro.config.mjs` al final del build (en `npm run dev` queda en 0).
+
 ### 2026-12-28 (sesión 35) — Relieve 3D en tarjetas y foto
 
 - Clase `.relieve`: borde en degradé (el de la foto), canto y sombra; al pasar el puntero se levanta y se inclina. NH lo vio en local antes de publicar.

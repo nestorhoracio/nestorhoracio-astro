@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
-import { Image, getImage } from "astro:assets";
+import { Image } from "astro:assets";
+import { getOgImage } from "../lib/og";
 import Layout from "../layouts/Layout.astro";
 import { articleSchema, creativeWorkSchema, breadcrumbSchema } from "../lib/seo";
 import PageHero from "../components/PageHero.astro";
@@ -58,7 +59,7 @@ const description =
   kind === "blog" ? entry.data.description : entry.data.summary;
 
 const pageURL = new URL(`/${entry.id}/`, Astro.site).toString();
-const ogImage = entry.data.cover ? await getImage({ src: entry.data.cover, width: 1200, height: 630 }) : null;
+const ogImage = entry.data.cover ? await getOgImage(entry.data.cover) : null;
 const ogImageURL = ogImage ? new URL(ogImage.src, Astro.site).toString() : undefined;
 
 const crumbs = [
