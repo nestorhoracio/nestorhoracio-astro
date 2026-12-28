@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import "../../styles/blog.css";
 
-const lastUpdated = "25 de diciembre de 2026";
+const lastUpdated = "28 de diciembre de 2026";
 ---
 
 <Layout
@@ -24,6 +24,7 @@ const lastUpdated = "25 de diciembre de 2026";
       </p>
       <ul>
         <li><strong>Formulario de contacto:</strong> cuando completás el formulario en <a href="/contacto/">/contacto/</a>, el nombre, email y mensaje que ingresás se envían por correo electrónico a mi casilla. No se guardan en ninguna base de datos — quedan únicamente en mi bandeja de entrada, igual que cualquier email que me escribas directamente. Para evitar envíos repetidos, el formulario guarda en tu navegador una cookie técnica (<code>nh_last_submit</code>) que dura una hora y no sirve para seguimiento.</li>
+        <li>Para protegerlo del spam, el formulario de contacto usa Cloudflare Turnstile. Al abrir la página de contacto, Cloudflare recibe datos técnicos de tu navegador (como la dirección IP y el tipo de navegador) para distinguir personas de programas automáticos. Podés ver cómo los trata en <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">https://www.cloudflare.com/turnstile-privacy-policy/</a></li>
         <li><strong>Analítica:</strong> este sitio usa Google Analytics 4, un servicio de Google, para saber cuántas visitas recibe, qué páginas se ven y qué enlaces se usan (por ejemplo, WhatsApp o redes sociales). Para eso utiliza cookies y Google procesa datos de navegación, como el tipo de dispositivo y la ubicación aproximada. Uso esa información para mejorar el sitio y no la utilizo para publicidad. Las cookies que usa son <code>_ga</code> y <code>_ga_78H35GJS30</code>, y duran hasta 2 años. Podés bloquear o borrar las cookies desde tu navegador.
           <ul>
             <li><strong>Si navegás desde la Unión Europea, el Espacio Económico Europeo (EEE), el Reino Unido o Suiza,</strong> Analytics no se activa hasta que lo aceptes en el aviso que aparece al entrar: hasta ese momento no se carga ningún código de Google ni se guardan cookies de analítica. Podés rechazarlo, y cambiar tu elección cuando quieras desde "Preferencias de cookies", al pie de la página. Si rechazás después de haber aceptado, se borran las cookies de analítica.</li>

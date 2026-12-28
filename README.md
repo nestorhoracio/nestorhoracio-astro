@@ -10,7 +10,7 @@ Migración de **nestorhoracio.com** (portfolio/sitio profesional de desarrollo w
 
 - Astro (Content Collections, glob loader), CSS con custom properties, sin Tailwind.
 - `astro:assets` para las imágenes.
-- Formulario de contacto vía script PHP propio (`contact.php`), que manda el mail por la API de [Resend](https://resend.com) — el `mail()` nativo de PHP no entregaba a Gmail por reputación de la IP compartida de HostGator (ver ROADMAP.md).
+- Formulario de contacto vía script PHP propio (`contact.php`), protegido con Cloudflare Turnstile (secret `TURNSTILE_SECRET`) y filtros antispam, que manda el mail por la API de [Resend](https://resend.com) — el `mail()` nativo de PHP no entregaba a Gmail por reputación de la IP compartida de HostGator (ver ROADMAP.md).
 - JSON-LD (`WebSite`/`BlogPosting`/`CreativeWork`) + `robots.txt` + `.htaccess` para Apache.
 - Git + GitHub Actions (build) → deploy por FTPS a HostGator, disparado en cada push a `main`.
 

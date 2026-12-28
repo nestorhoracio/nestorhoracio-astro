@@ -3,6 +3,19 @@ import Layout from "../../layouts/Layout.astro";
 import PageHero from "../../components/PageHero.astro";
 import { breadcrumbSchema } from "../../lib/seo";
 import "../../styles/contact.css";
+
+// Clave de sitio de Turnstile (pública). La variable de entorno solo sirve
+// para compilar en local con las claves de prueba de Cloudflare.
+const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? "0x4AAAAAAHFtWllqqoJeeQpM";
+const wa = "https://wa.me/59899474094";
+const errores = [
+  { id: "contactFeedbackError", texto: "Hubo un problema al enviar el mensaje. Probá de nuevo o escribime por" },
+  { id: "contactFeedbackVerificacion", texto: "No pude verificar que el envío lo haga una persona. Esperá a que termine la verificación y probá de nuevo, o escribime por" },
+  { id: "contactFeedbackEnlaces", texto: "El mensaje tiene demasiados enlaces: dejá como máximo dos, o escribime por" },
+  { id: "contactFeedbackLargo", texto: "Algún campo es demasiado largo. Acortalo, o escribime por" },
+  { id: "contactFeedbackDatos", texto: "Revisá que el nombre, el email y el mensaje estén completos y bien escritos, o escribime por" },
+  { id: "contactFeedbackBloqueo", texto: "No se pudo cargar la verificación anti-spam (puede ser un bloqueador de anuncios o la conexión). Recargá la página o escribime por" },
+];
 ---
 
 <Layout
@@ -19,15 +32,24 @@ import "../../styles/contact.css";
     <div id="contactFeedbackOk" class="contact-feedback contact-feedback--ok" role="status">
       ¡Gracias! Recibí tu mensaje y te voy a responder pronto.
     </div>
-    <div id="contactFeedbackError" class="contact-feedback contact-feedback--error" role="alert">
-      Hubo un problema al enviar el mensaje. Probá de nuevo o escribime por
-      <a href="https://wa.me/59899474094" target="_blank" rel="noopener">WhatsApp</a>.
-    </div>
+    {errores.map(({ id, texto }) => (
+      <div id={id} class="contact-feedback contact-feedback--error" role="alert">
+        {texto} <a href={wa} target="_blank" rel="noopener">WhatsApp</a>.
+      </div>
+    ))}
     <div id="contactFeedbackWait" class="contact-feedback contact-feedback--error" role="alert">
       Ya recibí tu mensaje anterior — esperá unos segundos antes de volver a enviar.
     </div>
 
-    <form class="contact-form" action="/contact.php" method="POST">
+    <noscript>
+      <div class="contact-feedback contact-feedback--error is-visible">
+        El formulario necesita JavaScript. Escribime por
+        <a href={wa} target="_blank" rel="noopener">WhatsApp</a>.
+      </div>
+    </noscript>
+
+    <form id="contactForm" class="contact-form" action="/contact.php" method="POST">
+      <input type="hidden" name="segundos" />
       <div class="contact-form__hp" aria-hidden="true">
         <label for="website">No completar este campo</label>
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
@@ -35,18 +57,20 @@ import "../../styles/contact.css";
 
       <div>
         <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" name="nombre" required />
+        <input type="text" id="nombre" name="nombre" maxlength="80" required />
       </div>
 
       <div>
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" required />
+        <input type="email" id="email" name="email" maxlength="120" required />
       </div>
 
       <div>
         <label for="mensaje">Mensaje</label>
-        <textarea id="mensaje" name="mensaje" required></textarea>
+        <textarea id="mensaje" name="mensaje" maxlength="3000" required></textarea>
       </div>
+
+      <div id="turnstile" class="contact-form__turnstile" data-sitekey={turnstileSitekey}></div>
 
       <button type="submit" class="btn">Enviar mensaje</button>
     </form>
@@ -54,13 +78,63 @@ import "../../styles/contact.css";
   </main>
 
   <script>
+    const mostrar = (id: string) => document.getElementById(id)?.classList.add("is-visible");
+
     const params = new URLSearchParams(location.search);
+    const error = params.get("error");
     if (params.get("ok")) {
-      document.getElementById("contactFeedbackOk")?.classList.add("is-visible");
-    } else if (params.get("error") === "espera") {
-      document.getElementById("contactFeedbackWait")?.classList.add("is-visible");
-    } else if (params.get("error")) {
-      document.getElementById("contactFeedbackError")?.classList.add("is-visible");
+      mostrar("contactFeedbackOk");
+    } else if (error) {
+      const porCodigo: Record<string, string> = {
+        espera: "contactFeedbackWait",
+        verificacion: "contactFeedbackVerificacion",
+        enlaces: "contactFeedbackEnlaces",
+        largo: "contactFeedbackLargo",
+        incompleto: "contactFeedbackDatos",
+        email: "contactFeedbackDatos",
+      };
+      mostrar(porCodigo[error] ?? "contactFeedbackError");
     }
+
+    const form = document.getElementById("contactForm") as HTMLFormElement;
+    const caja = document.getElementById("turnstile") as HTMLElement;
+
+    form.addEventListener("submit", (e) => {
+      (form.elements.namedItem("segundos") as HTMLInputElement).value = String(
+        Math.floor(performance.now() / 1000),
+      );
+      // Sin token el servidor rechaza y se pierde lo escrito: mejor frenar acá
+      if (!new FormData(form).get("cf-turnstile-response")) {
+        e.preventDefault();
+        mostrar("contactFeedbackVerificacion");
+      }
+    });
+
+    // Turnstile: se carga solo en esta página y sigue el tema claro/oscuro
+    let widget: string | undefined;
+    let tema = "";
+    const dibujar = () => {
+      const nuevo = document.body.classList.contains("dark-mode") ? "dark" : "light";
+      const turnstile = (window as any).turnstile;
+      if (!turnstile || nuevo === tema) return;
+      tema = nuevo;
+      if (widget !== undefined) turnstile.remove(widget);
+      widget = turnstile.render(caja, {
+        sitekey: caja.dataset.sitekey,
+        theme: tema,
+        language: "es",
+        size: caja.clientWidth < 300 ? "compact" : "flexible",
+      });
+    };
+
+    const api = document.createElement("script");
+    api.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    api.async = true;
+    api.onload = () => {
+      dibujar();
+      new MutationObserver(dibujar).observe(document.body, { attributeFilter: ["class"] });
+    };
+    api.onerror = () => mostrar("contactFeedbackBloqueo");
+    document.head.appendChild(api);
   </script>
 </Layout>

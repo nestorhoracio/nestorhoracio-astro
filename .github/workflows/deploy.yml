@@ -37,6 +37,18 @@ jobs:
           return '$RESEND_API_KEY';
           PHP
 
+      # Igual que la de arriba, con la clave secreta de Turnstile. Sin ella
+      # el formulario rechazaría todos los envíos, así que se corta el deploy.
+      - name: Generar config-turnstile.php con la secreta de Turnstile
+        env:
+          TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
+        run: |
+          test -n "$TURNSTILE_SECRET" || { echo "Falta el secret TURNSTILE_SECRET"; exit 1; }
+          cat > public/config-turnstile.php <<PHP
+          <?php
+          return '$TURNSTILE_SECRET';
+          PHP
+
       - name: Build
         run: npm run build
 

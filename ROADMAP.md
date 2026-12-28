@@ -1,6 +1,10 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-12-28, sesión 33) — aprobado por NH y publicado
+## Estado actual (2026-12-28, sesión 34)
+
+**Formulario de contacto protegido contra spam** (Turnstile, origen, tiempo mínimo, filtro de enlaces y largos; ver changelog). Probado en local con las claves de prueba. Pendiente: que NH mande un envío real desde producción.
+
+## Estado anterior (2026-12-28, sesión 33) — aprobado por NH y publicado
 
 **Rediseño visual, `/marca-blanca/` ampliada y SEO técnico.** NH lo revisó en local y lo aprobó; publicado el 28/12.
 
@@ -125,6 +129,10 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2026-12-28 (sesión 34) — Antispam en el formulario
+- `contact.php`: control de origen, Turnstile, 3 segundos mínimos, acortadores (éxito fingido), máximo 2 enlaces y largos máximos.
+- `/contacto/`: widget, mensajes de error con WhatsApp y `<noscript>`. CSP y `deploy.yml` actualizados; Política de Privacidad menciona Turnstile.
 
 ### 2026-12-28 (sesión 33) — Rediseño de inicio y blog, marca blanca y SEO técnico
 

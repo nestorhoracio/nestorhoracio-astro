@@ -21,8 +21,60 @@ function volver($query) {
     exit;
 }
 
+// Lee un campo del POST como texto. Un bot puede mandar campo[]=x, que
+// llega como array y rompería trim().
+function campo($nombre) {
+    $valor = $_POST[$nombre] ?? '';
+    return is_string($valor) ? trim($valor) : '';
+}
+
+// config*.php no se commitean (ver .gitignore): los genera el workflow de
+// deploy a partir de los secrets de GitHub.
+function clave($archivo) {
+    $ruta = __DIR__ . '/' . $archivo;
+    return file_exists($ruta) ? (string) require $ruta : '';
+}
+
+// Valida el token de Turnstile contra Cloudflare, sin mandar la IP. Ante
+// cualquier duda (falta algo, no responde, respuesta rara) devuelve false.
+function turnstileValido($token) {
+    $secreta = clave('config-turnstile.php');
+    if ($secreta === '' || $token === '' || strlen($token) > 2048) {
+        return false;
+    }
+    $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 10,
+        CURLOPT_POSTFIELDS => http_build_query(['secret' => $secreta, 'response' => $token]),
+    ]);
+    $respuesta = curl_exec($ch);
+    $http = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($respuesta === false || $http !== 200) {
+        return false;
+    }
+    $datos = json_decode($respuesta, true);
+    return is_array($datos) && ($datos['success'] ?? false) === true;
+}
+
+// Largo en caracteres, contando cada salto de línea como uno (igual que
+// maxlength en el navegador, que después manda \r\n).
+function largo($texto) {
+    return mb_strlen(str_replace("\r\n", "\n", $texto), 'UTF-8');
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     volver('error=metodo');
+}
+
+// Solo se aceptan envíos hechos desde el propio sitio.
+$origen = $_SERVER['HTTP_ORIGIN'] ?? $_SERVER['HTTP_REFERER'] ?? '';
+$host = strtolower((string) parse_url($origen, PHP_URL_HOST));
+if ($host !== 'nestorhoracio.com' && $host !== 'www.nestorhoracio.com') {
+    volver('error=verificacion');
 }
 
 // Honeypot: campo invisible para humanos. Si viene lleno, es un bot —
@@ -32,33 +84,57 @@ if (!empty($_POST['website'])) {
 }
 
 // Throttle simple: no más de un envío cada 20s desde el mismo navegador.
-// Fricción básica (doble-click, script simple) — no es CAPTCHA, un bot
-// que no persiste cookies lo esquiva sin esfuerzo.
+// La cookie se guarda recién al enviar, así un intento rechazado no frena
+// el reintento.
 if (isset($_COOKIE['nh_last_submit']) && (time() - (int) $_COOKIE['nh_last_submit']) < 20) {
     volver('error=espera');
 }
-setcookie('nh_last_submit', (string) time(), time() + 3600, '/');
 
-$nombre = trim($_POST['nombre'] ?? '');
-$email = trim($_POST['email'] ?? '');
-$mensaje = trim($_POST['mensaje'] ?? '');
+// Segundos desde que cargó la página (los completa el script de /contacto/).
+$segundos = campo('segundos');
+if (!ctype_digit($segundos) || (int) $segundos < 3) {
+    volver('error=verificacion');
+}
+
+if (!turnstileValido(campo('cf-turnstile-response'))) {
+    volver('error=verificacion');
+}
+
+$nombre = campo('nombre');
+$email = campo('email');
+$mensaje = campo('mensaje');
 
 if ($nombre === '' || $email === '' || $mensaje === '') {
     volver('error=incompleto');
+}
+
+// Spam típico con acortadores: se finge éxito y no se envía. Los bordes
+// evitan falsos positivos (ej. "test.com" contiene "t.co").
+$texto = "$nombre\n$mensaje";
+if (preg_match('~(?<![a-z0-9-])(gocut\.cc|interloop\.ro|bit\.ly|tinyurl|t\.co|telegra\.ph)(?![a-z0-9-])~i', $texto)) {
+    volver('ok=1');
+}
+
+if (preg_match_all('~(?:https?://|www\.)\S+~i', $texto) > 2) {
+    volver('error=enlaces');
+}
+
+if (largo($nombre) > 80 || largo($email) > 120 || largo($mensaje) > 3000) {
+    volver('error=largo');
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     volver('error=email');
 }
 
-// config.php no se commitea (ver .gitignore) — lo genera el workflow de
-// deploy a partir del secret RESEND_API_KEY. Si falta (deploy sin
-// configurar todavía), fallar en vez de intentar mail() de nuevo.
-$configPath = __DIR__ . '/config.php';
-$apiKey = file_exists($configPath) ? (string) require $configPath : '';
+// Si falta config.php (deploy sin configurar todavía), fallar en vez de
+// intentar mail() de nuevo.
+$apiKey = clave('config.php');
 if ($apiKey === '') {
     volver('error=envio');
 }
+
+setcookie('nh_last_submit', (string) time(), time() + 3600, '/');
 
 $asunto = 'Nuevo mensaje de contacto — nestorhoracio.com';
 $cuerpo = "Nombre: $nombre\n" .

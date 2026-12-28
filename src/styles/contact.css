@@ -60,6 +60,25 @@
   overflow: hidden;
 }
 
+/* Alto reservado para que el widget no empuje el botón al aparecer */
+.contact-form__turnstile {
+  min-height: 65px;
+  display: flex;
+  justify-content: center;
+}
+
+.contact-form__turnstile > div {
+  width: 100%;
+  text-align: center;
+}
+
+/* Sin JavaScript no se puede verificar: queda el aviso de <noscript> */
+@media (scripting: none) {
+  .contact-form {
+    display: none;
+  }
+}
+
 .contact-form button {
   align-self: center;
   border: none;
@@ -85,4 +104,10 @@
 .contact-feedback--error {
   background-color: #E8746B;
   color: #1A1A1A;
+}
+
+/* El color de enlace del sitio no contrasta sobre el fondo del aviso */
+.contact-feedback a {
+  color: inherit;
+  text-decoration: underline;
 }
