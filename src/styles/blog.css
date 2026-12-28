@@ -31,6 +31,7 @@
 }
 .blog-tools button small { opacity: 0.7; margin-left: 0.25rem; }
 .blog-tools button[aria-pressed="true"] { background: var(--color-secundario); border-color: var(--color-secundario); color: #1A1A1A; font-weight: 600; }
+.blog-tools button[aria-pressed="true"] small { opacity: 1; }
 
 /* Artículo: índice al costado en pantallas anchas */
 .post-layout { max-width: 768px; margin: 0 auto; }
