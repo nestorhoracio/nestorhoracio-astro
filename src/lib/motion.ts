@@ -36,6 +36,15 @@ export function initMotion() {
         const r = el.getBoundingClientRect();
         el.style.setProperty("--mx", `${e.clientX - r.left}px`);
         el.style.setProperty("--my", `${e.clientY - r.top}px`);
+        if (!el.classList.contains("relieve")) return;
+        // Inclinación hacia el puntero; las tarjetas anchas se inclinan menos
+        const grados = r.width > 600 ? 3 : 7;
+        el.style.setProperty("--rx", `${((0.5 - (e.clientY - r.top) / r.height) * grados).toFixed(2)}deg`);
+        el.style.setProperty("--ry", `${(((e.clientX - r.left) / r.width - 0.5) * grados).toFixed(2)}deg`);
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.removeProperty("--rx");
+        el.style.removeProperty("--ry");
       });
     });
   }

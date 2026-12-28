@@ -110,17 +110,8 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgb(31 114 104 / 0.35);
-  border-radius: 12px;
-  background: var(--bg-superficie);
-  transition: opacity 0.6s ease, translate 0.6s ease, transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .work-card:nth-child(-n + 2) { grid-column: span 3; }
-.work-card:hover, .work-card:focus-within {
-  border-color: var(--color-secundario);
-  transform: translateY(-6px);
-  box-shadow: 0 16px 40px rgb(31 114 104 / 0.25);
-}
 .work-card .frame { border: 0; border-radius: 0; box-shadow: none; }
 .work-card__shot { aspect-ratio: 2.1 / 1; overflow: hidden; }
 .work-card__shot img {
@@ -238,7 +229,8 @@
 
 /* ---------- Sobre mí ---------- */
 .about-intro { display: flex; align-items: center; justify-content: center; gap: 3rem; max-width: 880px; margin: 2rem auto 3rem; }
-.about-intro__marco { flex-shrink: 0; padding: 5px; border-radius: 16px; background: linear-gradient(140deg, var(--color-secundario), var(--color-acento), var(--color-primario)); line-height: 0; }
+.about-intro__marco { flex-shrink: 0; line-height: 0; }
+.about-intro__marco.relieve { border-width: 6px; border-radius: 18px; }
 .about-intro__foto { width: 280px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 12px; }
 .about-intro__saludo { color: var(--titulares); font-weight: 600; font-size: 1.6rem; }
 .about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }

@@ -63,7 +63,7 @@
 .mb__steps strong { display: block; color: var(--titulares); font-size: 1.15rem; line-height: 1.4; }
 
 .mb__casos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0; padding: 0; list-style: none; }
-.mb__casos li { overflow: hidden; border: 1px solid rgb(31 114 104 / 0.35); border-radius: 12px; background: var(--bg-superficie); }
+.mb__casos li { overflow: hidden; }
 .mb__casos a { display: block; }
 .mb__casos img { display: block; width: 100%; height: auto; aspect-ratio: 2.1 / 1; object-fit: cover; object-position: top center; }
 .mb__casos strong { display: block; padding: 0.9rem 1.1rem 0; font-size: 1.25rem; }

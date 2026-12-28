@@ -130,6 +130,10 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 
 ## Changelog
 
+### 2026-12-28 (sesión 35) — Relieve 3D en tarjetas y foto
+
+- Clase `.relieve`: borde en degradé (el de la foto), canto y sombra; al pasar el puntero se levanta y se inclina. NH lo vio en local antes de publicar.
+
 ### 2026-12-28 (sesión 34) — Netuy en hosting y dominios, y contraste en el blog
 
 - Netuy (`aff=484`) como segundo proveedor afiliado en `/hosting-y-dominios/`; aviso y `rel="sponsored noopener"` sin cambios. Vista de celular (375px) probada en local, en claro y oscuro.

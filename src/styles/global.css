@@ -351,4 +351,30 @@ body.dark-mode :focus-visible { outline-color: var(--color-secundario); }
 }
 @media (hover: hover) { [data-spot]:hover::before { opacity: 1; } }
 
+/* Relieve 3D: borde en degradé, canto sólido y sombra. Lo usan las tarjetas de
+   trabajos y artículos y la foto. La inclinación (--rx/--ry) la pone motion.ts. */
+.relieve {
+  --relieve-canto: #155A51;
+  --relieve-sombra: rgb(15 60 54 / 0.35);
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background:
+    linear-gradient(var(--relieve-cara, var(--bg-superficie)), var(--relieve-cara, var(--bg-superficie))) padding-box,
+    linear-gradient(140deg, var(--color-secundario), var(--color-acento) 50%, var(--color-primario)) border-box;
+  box-shadow:
+    4px 5px 0 var(--relieve-canto),
+    0 18px 28px -10px var(--relieve-sombra),
+    0 34px 50px -28px var(--relieve-sombra);
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
+  transition: opacity 0.6s ease, translate 0.6s ease, transform 0.25s ease-out, box-shadow 0.25s ease;
+}
+body.dark-mode .relieve { --relieve-canto: #0E3F39; --relieve-sombra: rgb(0 0 0 / 0.6); }
+.relieve:hover, .relieve:focus-within {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px);
+  box-shadow:
+    6px 8px 0 var(--relieve-canto),
+    0 28px 40px -12px var(--relieve-sombra),
+    0 48px 70px -32px var(--relieve-sombra);
+}
+
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

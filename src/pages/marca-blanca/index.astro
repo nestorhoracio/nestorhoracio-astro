@@ -105,7 +105,7 @@ const faqs = [
       <h2 id="trabajos">Trabajos</h2>
       <ul class="mb__casos">
         {casos.map((c) => (
-          <li data-reveal>
+          <li class="relieve" data-reveal data-spot>
             <a href={`/${c.id}/`}>
               <Image src={c.data.cover} alt="" widths={[360, 540, 800]} sizes="(max-width: 700px) 92vw, 430px" />
               <strong>{c.data.title}</strong>
