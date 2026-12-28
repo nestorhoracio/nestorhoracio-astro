@@ -1,6 +1,5 @@
 .blog-hub { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
 .blog-hub__empty { text-align: center; color: var(--texto-suave); }
-.blog-hub__rss { margin: 2.5rem 0 0; text-align: center; font-size: 0.95rem; }
 
 .page-hero__meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 1rem; }
 
