@@ -1,0 +1,46 @@
+.consulta {
+  padding: 5rem 1.5rem;
+  background:
+    radial-gradient(ellipse 45% 70% at 80% 0%, rgb(242 146 29 / 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 80% at 0% 100%, rgb(31 114 104 / 0.45), transparent 70%),
+    var(--header-bg);
+  color: #F0F0F0;
+}
+.consulta__inner { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+.consulta h2 { margin-bottom: 0.5rem; color: #FFFFFF; }
+.consulta p { margin: 0; color: #CCCCCC; }
+.consulta fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; padding: 0; border: 0; }
+.consulta legend { margin-bottom: 0.6rem; padding: 0; color: var(--color-acento); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.consulta label { position: relative; cursor: pointer; }
+.consulta input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.consulta label span {
+  display: block;
+  padding: 0.35rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.consulta label:hover span { border-color: var(--color-acento); }
+.consulta input:checked + span { background: var(--color-secundario); border-color: var(--color-secundario); color: #1A1A1A; font-weight: 600; }
+.consulta input:focus-visible + span { outline: 3px solid var(--color-acento); outline-offset: 2px; }
+
+.consulta__chat { padding: 1.75rem; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 16px; background: rgb(255 255 255 / 0.05); }
+.consulta .consulta__rotulo { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #AAAAAA; }
+.consulta .consulta__burbuja {
+  margin: 0.75rem 0 1.25rem;
+  padding: 1rem 1.15rem;
+  min-height: 6.5rem;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--color-primario);
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.consulta__chat .btn { display: block; text-align: center; }
+.consulta .consulta__alt { margin-top: 0.9rem; font-size: 0.85rem; line-height: 1.6; color: #AAAAAA; }
+.consulta__alt a { color: var(--color-acento); text-decoration: underline; }
+.consulta :focus-visible { outline-color: var(--color-acento); }
+
+@media (max-width: 900px) { .consulta__inner { grid-template-columns: 1fr; } }

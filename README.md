@@ -54,16 +54,22 @@ nestorhoracio-astro/
     │   ├── blog/          # .md + portada por post (8 posts)
     │   └── portfolio/     # .md + captura por proyecto (6 proyectos reales)
     ├── lib/
-    │   └── seo.ts          # helpers de JSON-LD (WebSite/BlogPosting/CreativeWork)
-    ├── styles/            # global.css (tokens), header.css, footer.css, home.css, blog.css, contact.css
+    │   └── seo.ts          # helpers de JSON-LD
+    │                        # además: blog.ts (entradas), motion.ts (animaciones), consent.ts
+    ├── data/
+    │   └── sitio.ts       # WhatsApp en un solo lugar
+    ├── styles/            # global.css (tokens), header.css, footer.css, home.css, blog.css, post-card.css,
+    │                        # stage.css, consulta.css, contact.css, marca-blanca.css
     ├── layouts/
     │   └── Layout.astro
     ├── components/
     │   ├── Header.astro   # dark mode + scroll-spy + menú mobile
-    │   └── Footer.astro
+    │   ├── Footer.astro
+    │   └── Stage, Consulta, PostCard, PageHero, CtaFinal, ConsentBanner (.astro)
     └── pages/
         ├── index.astro                    # home one-pager (hero + #portfolio + #diseno-web + #sobre-mi)
-        ├── blog/index.astro               # hub del blog
+        ├── blog/index.astro               # hub del blog (destacado, buscador, filtros)
+        ├── rss.xml.ts                     # feed del blog
         ├── [slug].astro                   # plantilla plana para posts de blog Y proyectos de portfolio
         ├── marca-blanca/index.astro       # página para agencias
         ├── migracion-wordpress-astro/index.astro

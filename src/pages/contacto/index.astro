@@ -1,15 +1,20 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { breadcrumbSchema } from "../../lib/seo";
 import "../../styles/contact.css";
 ---
 
 <Layout
   title="Contacto — Néstor Horacio Díaz"
   description="Escribime sobre tu proyecto y te respondo a la brevedad."
+  jsonLd={breadcrumbSchema([{ name: "Contacto", path: "/contacto/" }])}
 >
-  <main class="contact-page">
-    <h1>Contacto</h1>
-    <p class="contact-page__lead">Contame sobre tu negocio y tu proyecto — respondo en el día hábil.</p>
+  <main id="contenido">
+    <PageHero title="Contacto" crumbs={[{ name: "Contacto", path: "/contacto/" }]}>
+      <p>Contame sobre tu negocio y tu proyecto — respondo en el día hábil.</p>
+    </PageHero>
+    <div class="contact-page">
 
     <div id="contactFeedbackOk" class="contact-feedback contact-feedback--ok" role="status">
       ¡Gracias! Recibí tu mensaje y te voy a responder pronto.
@@ -45,6 +50,7 @@ import "../../styles/contact.css";
 
       <button type="submit" class="btn">Enviar mensaje</button>
     </form>
+    </div>
   </main>
 
   <script>

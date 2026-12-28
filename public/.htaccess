@@ -37,6 +37,11 @@ ErrorDocument 404 /404.html
   ExpiresByType image/jpeg "access plus 1 month"
 </IfModule>
 
+# Compresión de texto (si el servidor ya comprime, no cambia nada)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"

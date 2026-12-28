@@ -1,12 +1,13 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import { serviceSchema, faqSchema } from "../../lib/seo";
+import { serviceSchema, faqSchema, breadcrumbSchema } from "../../lib/seo";
+import PageHero from "../../components/PageHero.astro";
 import "../../styles/marca-blanca.css";
 
-const title = "Migración de WordPress a Astro sin perder URLs ni posicionamiento | NH";
+const title = "Migración de WordPress a Astro sin perder URLs ni SEO | NH";
 const description =
-  "Paso un sitio de WordPress a Astro conservando el contenido, las URLs y el SEO. Más rápido y con menos para mantener. Casos reales: Jesús es el Camino y este mismo sitio.";
+  "Paso un sitio de WordPress a Astro conservando contenido, URLs y SEO. Más rápido y con menos para mantener. Casos: Jesús es el Camino y este sitio.";
 const url = new URL("/migracion-wordpress-astro/", Astro.site).toString();
 const wa =
   "https://wa.me/59899474094?text=" +
@@ -44,16 +45,19 @@ const faqs = [
   { q: "¿Dónde se aloja un sitio en Astro?", a: "En casi cualquier lado, porque es un sitio estático. Jesús es el Camino está en Cloudflare Pages; este sitio, en un hosting compartido sin Node.js, publicado desde GitHub." },
   { q: "¿Y si no conviene migrar?", a: "Te lo digo. A veces alcanza con optimizar el WordPress que ya tienes." },
 ];
+const crumbs = [{ name: "Migración de WordPress a Astro", path: "/migracion-wordpress-astro/" }];
 ---
 
 <Layout
   title={title}
   description={description}
-  jsonLd={[serviceSchema({ name: "Migración de WordPress a Astro", description, url }), faqSchema(faqs)]}
+  jsonLd={[breadcrumbSchema(crumbs), serviceSchema({ name: "Migración de WordPress a Astro", description, url }), faqSchema(faqs)]}
 >
-  <main class="mb">
-    <h1>Migración de WordPress a Astro</h1>
-    <p class="mb__lead">Un sitio más rápido y con menos para mantener, sin perder tus URLs ni lo que ya posicionaste.</p>
+  <main id="contenido">
+    <PageHero title="Migración de WordPress a Astro" crumbs={crumbs}>
+      <p>Un sitio más rápido y con menos para mantener, sin perder tus URLs ni lo que ya posicionaste.</p>
+    </PageHero>
+    <div class="mb">
     <p>Soy Néstor Horacio, desarrollador web freelance desde 2020. Migré a Astro el sitio de una comunidad cristiana y este mismo sitio, que estaba en WordPress con Divi. Si eres una agencia y el sitio es de un cliente tuyo, también lo hago <a href="/marca-blanca/">en marca blanca</a>.</p>
 
     <h2>Cómo lo hago</h2>
@@ -90,6 +94,7 @@ const faqs = [
     <div class="mb__cta">
       <p><strong>¿Tienes un WordPress que te pesa?</strong> Pásame la dirección y te digo si conviene migrarlo o si alcanza con optimizarlo.</p>
       <a class="btn" href={wa} target="_blank" rel="noopener">Escribirme por WhatsApp</a>
+    </div>
     </div>
   </main>
 </Layout>

@@ -1,40 +1,103 @@
 ---
-import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import PostCard from "../../components/PostCard.astro";
+import CtaFinal from "../../components/CtaFinal.astro";
+import { breadcrumbSchema } from "../../lib/seo";
+import { getPosts, categoria } from "../../lib/blog";
 import "../../styles/blog.css";
 
-const posts = (await getCollection("blog")).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
-
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat("es-UY", { day: "2-digit", month: "2-digit", year: "numeric" }).format(date);
+const posts = await getPosts();
+const categorias = [...new Set(posts.map((p) => p.data.category))];
+const description = "Artículos sobre diseño web, WordPress, Astro e Inteligencia Artificial aplicada a sitios web.";
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  url: "https://nestorhoracio.com/blog/",
+  name: "Blog de Néstor Horacio Díaz",
+  description,
+  inLanguage: "es-UY",
+  blogPost: posts.map((p) => ({
+    "@type": "BlogPosting",
+    headline: p.data.title,
+    url: `https://nestorhoracio.com/${p.id}/`,
+    datePublished: p.data.date.toISOString(),
+  })),
+};
 ---
 
-<Layout title="Blog — Néstor Horacio Díaz" description="Artículos sobre diseño web, WordPress, Astro e Inteligencia Artificial aplicada a sitios web.">
-  <main class="blog-hub">
-    <h1>Blog</h1>
-    <div class="blog-grid">
-      {posts.map((post) => (
-        <article class="post-card">
-          <a href={`/${post.id}/`}>
-            {post.data.cover ? (
-              <Image src={post.data.cover} alt={post.data.title} width={720} height={475} />
-            ) : (
-              <div class="post-card__placeholder">
-                <img src="/images/logo/isotipo-full-color-sm.png" alt={post.data.title} width="64" height="64" />
-              </div>
-            )}
-          </a>
-          <div class="post-card__body">
-            <p class="post-card__meta">{post.data.category} · <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></p>
-            <h2><a href={`/${post.id}/`}>{post.data.title}</a></h2>
-            <p>{post.data.description}</p>
-            <a class="post-card__more" href={`/${post.id}/`}>Leer más</a>
-          </div>
-        </article>
-      ))}
+<Layout
+  title="Blog — Néstor Horacio Díaz"
+  description={description}
+  jsonLd={[blogSchema, breadcrumbSchema([{ name: "Blog", path: "/blog/" }])]}
+>
+  <main id="contenido">
+    <PageHero title="Blog" crumbs={[{ name: "Blog", path: "/blog/" }]}>
+      <p class="page-hero__lead">Lo que aprendo haciendo sitios web: WordPress, Astro, tiendas online e Inteligencia Artificial, contado desde proyectos reales.</p>
+      <form class="blog-tools" role="search" data-blog-tools hidden>
+        <label class="blog-tools__search">
+          <span class="sr-only">Buscar en el blog</span>
+          <input type="search" placeholder="Buscar: Divi, Astro, velocidad…" autocomplete="off" data-blog-q />
+        </label>
+        <div class="blog-tools__cats" role="group" aria-label="Filtrar por categoría">
+          <button type="button" aria-pressed="true" data-cat="">Todos <small>{posts.length}</small></button>
+          {categorias.map((c) => (
+            <button type="button" aria-pressed="false" data-cat={c}>
+              {categoria(c)} <small>{posts.filter((p) => p.data.category === c).length}</small>
+            </button>
+          ))}
+        </div>
+      </form>
+    </PageHero>
+
+    <div class="blog-hub">
+      <p class="sr-only" aria-live="polite" data-blog-status></p>
+      <div class="post-grid">
+        {posts.map((post, i) => <PostCard post={post} featured={i === 0} nivel="h2" />)}
+      </div>
+      <p class="blog-hub__empty" data-blog-empty hidden>No encontré artículos con esa búsqueda.</p>
+      <p class="blog-hub__rss"><a href="/rss.xml">Seguir el blog por RSS</a></p>
     </div>
+
+    <CtaFinal titulo="¿Te quedó una duda sobre tu sitio?" texto="Contame tu caso y lo vemos." mensaje="Hola Néstor, leí tu blog y quiero hacerte una consulta." />
   </main>
 </Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-blog-tools]");
+  if (form) {
+    const cards = [...document.querySelectorAll<HTMLElement>("[data-post]")];
+    const q = form.querySelector<HTMLInputElement>("[data-blog-q]")!;
+    const botones = [...form.querySelectorAll<HTMLButtonElement>("[data-cat]")];
+    const vacio = document.querySelector<HTMLElement>("[data-blog-empty]")!;
+    const estado = document.querySelector<HTMLElement>("[data-blog-status]")!;
+    // Sin tildes ni mayúsculas, así "diseno" encuentra "diseño"
+    const plano = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    let cat = "";
+
+    const filtrar = () => {
+      const palabras = plano(q.value).split(/\s+/).filter(Boolean);
+      let visibles = 0;
+      cards.forEach((card) => {
+        const texto = plano(card.dataset.search ?? "");
+        const ok = (!cat || card.dataset.category === cat) && palabras.every((p) => texto.includes(p));
+        card.hidden = !ok;
+        if (ok) visibles++;
+      });
+      vacio.hidden = visibles > 0;
+      estado.textContent = `${visibles} ${visibles === 1 ? "artículo" : "artículos"}`;
+    };
+
+    form.hidden = false;
+    form.addEventListener("submit", (e) => e.preventDefault());
+    q.addEventListener("input", filtrar);
+    botones.forEach((b) =>
+      b.addEventListener("click", () => {
+        cat = b.dataset.cat ?? "";
+        botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        filtrar();
+      }),
+    );
+    if (q.value) filtrar();
+  }
+</script>

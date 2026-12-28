@@ -2,6 +2,7 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import ConsentBanner from "../components/ConsentBanner.astro";
+import { waLink } from "../data/sitio";
 import "../styles/global.css";
 
 interface Props {
@@ -10,13 +11,23 @@ interface Props {
   image?: string;
   type?: "website" | "article";
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  imageAlt?: string;
+  noindex?: boolean;
 }
 
 // Google Analytics (GA4) con consentimiento: la lógica vive en src/lib/consent.ts.
 // El <script> del <head> NO lleva is:inline a propósito: así Astro lo externaliza a
 // un archivo propio y la CSP (script-src sin 'unsafe-inline') no lo bloquea. gtag.js
 // se inyecta desde ahí solo cuando corresponde. Ver CLAUDE.md → Analytics.
-const { title, description, image, type = "website", jsonLd } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  type = "website",
+  jsonLd,
+  imageAlt = "Néstor Horacio Díaz — diseño web y tiendas online",
+  noindex = false,
+} = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image ?? "/images/og/og-default.png", Astro.site);
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -27,11 +38,18 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/images/logo/isotipo-full-color.png" />
-    <link rel="apple-touch-icon" href="/images/logo/isotipo-full-color.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/images/logo/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/logo/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0F0F0F" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <link rel="canonical" href={canonicalURL} />
+      </>
+    )}
 
     <!-- Blinker regular es la fuente de cuerpo — precargarla evita el
          render-blocking que tenía el theme original. Ver CLAUDE.md. -->
@@ -42,12 +60,23 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       type="font/woff2"
       crossorigin
     />
+    <link rel="preload" href="/fonts/blinker-v14-latin_latin-ext-600.woff2" as="font" type="font/woff2" crossorigin />
 
+    <link rel="alternate" type="application/rss+xml" title="Blog de Néstor Horacio Díaz" href="/rss.xml" />
+    <meta property="og:site_name" content="NH Digital Space" />
+    <meta property="og:locale" content="es_UY" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={imageURL} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {!image && (
+      <>
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -59,13 +88,21 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
     <script>
       import { initConsent } from "../lib/consent";
+      import { initMotion } from "../lib/motion";
       initConsent();
+      // El módulo se ejecuta con el DOM ya armado
+      initMotion();
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div id="nhProgress" class="nh-progress" aria-hidden="true"></div>
     <Header />
     <slot />
     <Footer />
+    <a class="wa-float" href={waLink("Hola Néstor, vi tu sitio y quiero hacerte una consulta.")} target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2zm0 18.2a8.1 8.1 0 0 1-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2 1 2.4c.1.2 1.6 2.5 4 3.4.6.2 1 .4 1.3.5.6.2 1 .2 1.4.1.4-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>
+    </a>
     <ConsentBanner />
   </body>
 </html>

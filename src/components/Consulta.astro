@@ -1,0 +1,71 @@
+---
+// Armador de consulta: dos preguntas y sale el mensaje de WhatsApp ya redactado.
+// Sin JS queda el título, un mensaje general y el enlace al formulario.
+import { waLink } from "../data/sitio";
+import "../styles/consulta.css";
+
+const necesidades = [
+  { label: "Un sitio web", frase: "necesito un sitio web" },
+  { label: "Una tienda online", frase: "quiero una tienda online" },
+  { label: "Pasar mi WordPress a Astro", frase: "quiero pasar mi sitio de WordPress a Astro" },
+  { label: "Mantenimiento", frase: "busco mantenimiento para mi sitio" },
+  { label: "Un asistente con IA", frase: "quiero sumar un asistente con IA" },
+];
+const situaciones = [
+  { label: "Todavía no tengo sitio", frase: "Todavía no tengo sitio." },
+  { label: "Tengo uno y quiero mejorarlo", frase: "Ya tengo un sitio y quiero mejorarlo." },
+  { label: "Vendo por WhatsApp y redes", frase: "Hoy vendo por WhatsApp y redes." },
+  { label: "Soy una agencia", frase: "Tengo una agencia y es para un cliente." },
+];
+const general = "Hola Néstor, vi tu sitio y quiero contarte sobre mi proyecto.";
+---
+
+<section id="consulta" class="consulta">
+  <div class="consulta__inner" data-reveal>
+    <div class="consulta__preguntas">
+      <h2>¿Tenés un proyecto en mente?</h2>
+      <p>Marcá lo que se parece a tu caso y el mensaje se arma solo.</p>
+      <form data-consulta hidden>
+        <fieldset>
+          <legend>¿Qué necesitás?</legend>
+          {necesidades.map((n) => (
+            <label><input type="radio" name="necesidad" value={n.frase} /><span>{n.label}</span></label>
+          ))}
+        </fieldset>
+        <fieldset>
+          <legend>¿Cómo estás hoy?</legend>
+          {situaciones.map((s) => (
+            <label><input type="radio" name="situacion" value={s.frase} /><span>{s.label}</span></label>
+          ))}
+        </fieldset>
+      </form>
+    </div>
+    <div class="consulta__chat">
+      <p class="consulta__rotulo">Tu mensaje</p>
+      <p class="consulta__burbuja" data-consulta-texto aria-live="polite">{general}</p>
+      <a class="btn btn--amber" data-consulta-enviar href={waLink(general)} target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <p class="consulta__alt">Se abre WhatsApp y lo revisás antes de enviarlo. También podés <a href="/contacto/">usar el formulario</a>.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { WHATSAPP } from "../data/sitio";
+  const form = document.querySelector<HTMLFormElement>("[data-consulta]");
+  const texto = document.querySelector<HTMLElement>("[data-consulta-texto]");
+  const enviar = document.querySelector<HTMLAnchorElement>("[data-consulta-enviar]");
+  if (form && texto && enviar) {
+    form.hidden = false;
+    const armar = () => {
+      const datos = new FormData(form);
+      const necesidad = datos.get("necesidad");
+      const situacion = datos.get("situacion");
+      if (!necesidad && !situacion) return;
+      const mensaje = `Hola Néstor, ${necesidad ?? "quiero contarte sobre mi proyecto"}. ${situacion ?? ""}`.trim();
+      texto.textContent = mensaje;
+      enviar.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+    };
+    form.addEventListener("change", armar);
+    armar(); // el navegador puede restaurar la selección al volver atrás
+  }
+</script>

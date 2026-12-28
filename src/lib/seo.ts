@@ -1,7 +1,12 @@
 const SITE_URL = "https://nestorhoracio.com";
 
+const PERSON_ID = `${SITE_URL}/#persona`;
+const BUSINESS_ID = `${SITE_URL}/#negocio`;
+const WEBSITE_ID = `${SITE_URL}/#sitio`;
+
 export const AUTHOR = {
   "@type": "Person" as const,
+  "@id": PERSON_ID,
   name: "Néstor Horacio Díaz",
   url: SITE_URL,
   jobTitle: "Diseñador y desarrollador web freelance",
@@ -16,7 +21,10 @@ export function websiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: "Néstor Horacio Díaz",
+    alternateName: "NH Digital Space",
+    inLanguage: "es",
     url: SITE_URL,
     author: AUTHOR,
   };
@@ -37,7 +45,11 @@ export function articleSchema(opts: {
     url: opts.url,
     image: opts.image,
     datePublished: opts.datePublished,
+    inLanguage: "es",
+    mainEntityOfPage: opts.url,
     author: AUTHOR,
+    publisher: AUTHOR,
+    isPartOf: { "@id": WEBSITE_ID },
   };
 }
 
@@ -53,10 +65,11 @@ export function creativeWorkSchema(opts: { title: string; description: string; u
   };
 }
 
-export function professionalServiceSchema() {
+export function professionalServiceSchema(services: { name: string; description: string }[] = []) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": BUSINESS_ID,
     name: "NH Digital Space",
     url: SITE_URL,
     image: `${SITE_URL}/images/logo/isotipo-full-color.png`,
@@ -68,8 +81,15 @@ export function professionalServiceSchema() {
       addressCountry: "UY",
     },
     areaServed: ["UY", "Latinoamérica"],
-    founder: AUTHOR,
+    founder: { "@id": PERSON_ID },
     sameAs: AUTHOR.sameAs,
+    ...(services.length && {
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Servicios",
+        itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", ...s } })),
+      },
+    }),
   };
 }
 
@@ -92,6 +112,33 @@ export function faqSchema(items: { q: string; a: string }[]) {
       "@type": "Question",
       name: i.q,
       acceptedAnswer: { "@type": "Answer", text: i.a },
+    })),
+  };
+}
+
+export function personSchema() {
+  return { "@context": "https://schema.org", ...AUTHOR, image: `${SITE_URL}/images/logo/isotipo-full-color.png` };
+}
+
+export function projectListSchema(items: { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Proyectos",
+    itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: p.url })),
+  };
+}
+
+// Recibe las migas sin el inicio; la última es la página actual.
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Inicio", path: "/" }, ...items].map((m, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: m.name,
+      item: new URL(m.path, SITE_URL).toString(),
     })),
   };
 }

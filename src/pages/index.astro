@@ -2,12 +2,19 @@
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import { websiteSchema, professionalServiceSchema } from "../lib/seo";
+import { websiteSchema, professionalServiceSchema, personSchema, projectListSchema } from "../lib/seo";
+import { waLink } from "../data/sitio";
+import Stage from "../components/Stage.astro";
+import PostCard from "../components/PostCard.astro";
+import Consulta from "../components/Consulta.astro";
+import { getPosts } from "../lib/blog";
 import foto from "../assets/nestor-horacio.webp";
 import tiendaDemo from "../assets/tienda-demo.jpg";
 import "../styles/home.css";
 
 const portfolio = (await getCollection("portfolio")).sort((a, b) => a.data.order - b.data.order);
+
+const recientes = (await getPosts()).slice(0, 3);
 
 const services = [
   {
@@ -85,6 +92,17 @@ const steps = [
   },
 ];
 
+const stack = ["WordPress FSE", "Astro", "WooCommerce", "Divi", "Integraciones con IA", "SEO técnico"];
+
+// Trazos de 24x24, uno por servicio (mismo orden que `services`)
+const icons = [
+  "M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14",
+  "M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2",
+  "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8L18 16z",
+  "M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6l8-3zM8.5 12l2.5 2.5 4.5-5",
+  "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 13l2-3 2 2 2-3",
+];
+
 const faqs = [
   {
     q: "¿Trabajás con negocios de todo Uruguay?",
@@ -112,40 +130,63 @@ const faqs = [
 <Layout
   title="Diseñador Web Freelance en Uruguay y Tiendas Online | NH"
   description="Diseñador web freelance en Uruguay. Sitios a medida con WordPress y Astro, y tiendas online con WooCommerce. Todo el país y Latinoamérica."
-  jsonLd={[websiteSchema(), professionalServiceSchema()]}
+  jsonLd={[
+    personSchema(),
+    websiteSchema(),
+    professionalServiceSchema(services.map((s) => ({ name: s.title.replace(/\.$/, ""), description: s.text }))),
+    projectListSchema(portfolio.map((p) => ({ name: p.data.title, url: `https://nestorhoracio.com/${p.id}/` }))),
+  ]}
 >
-  <main>
-    <section class="section hero">
-      <div class="section__inner">
-        <p class="hero__name">Néstor Horacio Díaz</p>
-        <h1>Diseño web y tiendas online desde Uruguay</h1>
-        <h2>Sitios web y tiendas online hechos para tu negocio, no para todos los negocios.</h2>
-        <p>Diseñador y desarrollador web freelance en Uruguay. Sitios a medida con WordPress y Astro, y tiendas online con WooCommerce, para negocios que quieren crecer, en todo el país y Latinoamérica.</p>
-        <div class="hero__cta">
-          <a class="btn" href="https://wa.me/59899474094?text=Hola%20N%C3%A9stor%2C%20vi%20tu%20sitio%20y%20quiero%20contarte%20sobre%20mi%20proyecto." target="_blank" rel="noopener">Hablemos por WhatsApp</a>
-          <a class="btn btn--outline" href="#portfolio">Ver mi trabajo</a>
-          <a class="btn btn--outline" href="#tiendas-online">Tiendas online</a>
+  <main id="contenido" class="home">
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="hero__name">Néstor Horacio Díaz <span>· freelance desde 2020</span></p>
+          <h1>Diseño web y tiendas online <em>desde Uruguay</em></h1>
+          <p class="hero__tagline">Sitios web y tiendas online hechos para tu negocio, no para todos los negocios.</p>
+          <p class="hero__lead">Diseñador y desarrollador web freelance en Uruguay. Sitios a medida con WordPress y Astro, y tiendas online con WooCommerce, para negocios que quieren crecer, en todo el país y Latinoamérica.</p>
+          <div class="hero__cta">
+            <a class="btn btn--amber" href={waLink("Hola Néstor, vi tu sitio y quiero contarte sobre mi proyecto.")} target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+            <a class="btn btn--light" href="#portfolio">Ver mi trabajo</a>
+          </div>
+          <p class="hero__more"><a href="#tiendas-online">¿Querés vender por internet? Mirá las tiendas online</a></p>
         </div>
-        <div class="hero__stats">
-          <div><strong>5</strong><span>proyectos reales</span></div>
-          <div><strong>2</strong><span>stacks: WordPress FSE y Astro</span></div>
-        </div>
+        <Stage />
       </div>
+      <ul class="hero__stack" aria-label="Con qué trabajo">
+        {stack.map((s) => <li>{s}</li>)}
+      </ul>
     </section>
 
     <section id="portfolio" class="section">
       <div class="section__inner">
+        <p class="eyebrow">Portfolio</p>
         <h2>Mi trabajo</h2>
         <p class="section__lead">Proyectos reales para negocios reales.</p>
-        <div class="portfolio-grid">
+        <div class="work-grid">
           {portfolio.map((project) => (
-            <article class="portfolio-card">
-              <a href={`/${project.id}/`}>
-                <Image src={project.data.cover} alt={project.data.title} width={480} height={220} />
-              </a>
-              <div class="portfolio-card__body">
+            <article class="work-card" data-reveal data-spot>
+              <div class="frame">
+                <div class="frame__bar" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                  <span class="frame__url">{new URL(project.data.liveUrl).hostname.replace(/^www\./, "")}</span>
+                </div>
+                <div class="work-card__shot">
+                  <Image
+                    src={project.data.cover}
+                    alt={`Captura del sitio de ${project.data.title}`}
+                    widths={[400, 640, 960, 1200]}
+                    sizes="(max-width: 700px) 92vw, (max-width: 980px) 46vw, 540px"
+                  />
+                </div>
+              </div>
+              <div class="work-card__body">
                 <h3><a href={`/${project.id}/`}>{project.data.title}</a></h3>
                 <p>{project.data.summary}</p>
+                <ul class="chips" aria-label="Tecnologías">
+                  {project.data.stack.split(" · ").slice(0, 3).map((t) => <li>{t}</li>)}
+                </ul>
+                <span class="work-card__go" aria-hidden="true">Ver el caso →</span>
               </div>
             </article>
           ))}
@@ -153,61 +194,66 @@ const faqs = [
       </div>
     </section>
 
-    <section id="diseno-web" class="section">
+    <section id="diseno-web" class="section section--alt">
       <div class="section__inner">
+        <p class="eyebrow">Servicios</p>
         <h2>Lo que puedo hacer por tu negocio</h2>
         <div class="services-grid">
-          {services.map((service) => (
-            <div class="service-item">
-              <h3>{service.title}</h3>
+          {services.map((service, i) => (
+            <div class="service-item" data-reveal data-spot>
+              <svg class="service-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]} /></svg>
+              <h3>{service.title.replace(/\.$/, "")}</h3>
               <p>{service.text}</p>
               {service.cta && (
-                <a class="btn" href={service.cta.href} target="_blank" rel="noopener">{service.cta.label}</a>
+                <a class="service-item__cta" href={service.cta.href} target="_blank" rel="noopener">{service.cta.label} →</a>
               )}
             </div>
           ))}
-        </div>
-        <div class="section--why">
-          <h3>¿Por qué trabajar conmigo?</h3>
-          <p>Tengo formación en Administración de Empresas — eso significa que entiendo tu negocio antes de escribir una línea de código. No te vendo tecnología por la tecnología: te construyo una herramienta que resuelve un problema real y genera resultados medibles.</p>
+          <div class="service-item service-item--why" data-reveal>
+            <h3>¿Por qué trabajar conmigo?</h3>
+            <p>Tengo formación en Administración de Empresas — eso significa que entiendo tu negocio antes de escribir una línea de código. No te vendo tecnología por la tecnología: te construyo una herramienta que resuelve un problema real y genera resultados medibles.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="tiendas-online" class="section">
+    <section id="tiendas-online" class="section section--teal">
       <div class="section__inner">
-        <h2>Tu tienda online con WooCommerce</h2>
-        <p class="section__lead">Tus productos en un sitio propio, con tu marca, además de lo que ya vendés por WhatsApp y redes.</p>
-        <div class="about-grid">
+        <div class="shop-demo" data-reveal>
+          <div>
+            <p class="eyebrow">Tiendas online</p>
+            <h2>Tu tienda online con WooCommerce</h2>
+            <p>Tus productos en un sitio propio, con tu marca, además de lo que ya vendés por WhatsApp y redes.</p>
+            <h3>Mirá una tienda funcionando</h3>
+            <p>Armé una tienda de demostración de ropa y calzado, con envío por zona, retiro en el local y pago con tarjeta o contra entrega. Los productos son de ejemplo y los pagos son de prueba.</p>
+            <div class="shop-demo__cta">
+              <a class="btn btn--amber" href={waLink("Hola Néstor, quiero contarte qué vendo para armar mi tienda online.")} target="_blank" rel="noopener">Contame qué vendés</a>
+              <a class="btn btn--light" href="https://tienda.nestorhoracio.com/" target="_blank" rel="noopener">Ver la tienda demo</a>
+            </div>
+          </div>
+          <a class="shop-demo__img frame" href="https://tienda.nestorhoracio.com/" target="_blank" rel="noopener">
+            <span class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">tienda.nestorhoracio.com</span></span>
+            <Image src={tiendaDemo} alt="Portada de la tienda demo de ropa y calzado" widths={[480, 720, 1080]} sizes="(max-width: 800px) 92vw, 540px" />
+          </a>
+        </div>
+        <div class="shop-points">
           {shop.map((item) => (
-            <div>
+            <div data-reveal>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </div>
           ))}
         </div>
-        <div class="shop-demo">
-          <a class="shop-demo__img" href="https://tienda.nestorhoracio.com/" target="_blank" rel="noopener">
-            <Image src={tiendaDemo} alt="Portada de la tienda demo de ropa y calzado" width={520} height={324} densities={[1, 2]} />
-          </a>
-          <div>
-            <h3>Mirá una tienda funcionando</h3>
-            <p>Armé una tienda de demostración de ropa y calzado, con envío por zona, retiro en el local y pago con tarjeta o contra entrega. Los productos son de ejemplo y los pagos son de prueba.</p>
-            <a class="btn btn--outline" href="https://tienda.nestorhoracio.com/" target="_blank" rel="noopener">Ver la tienda demo</a>
-          </div>
-        </div>
-        <p class="shop__cta">
-          <a class="btn" href="https://wa.me/59899474094?text=Hola%20N%C3%A9stor%2C%20quiero%20contarte%20qu%C3%A9%20vendo%20para%20armar%20mi%20tienda%20online." target="_blank" rel="noopener">Contame qué vendés</a>
-        </p>
       </div>
     </section>
 
     <section id="como-trabajo" class="section">
       <div class="section__inner">
+        <p class="eyebrow">Proceso</p>
         <h2>Cómo trabajo</h2>
-        <ol class="steps-grid">
+        <ol class="timeline" data-timeline>
           {steps.map((step) => (
-            <li>
+            <li data-reveal>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </li>
@@ -216,15 +262,15 @@ const faqs = [
       </div>
     </section>
 
-    <section id="preguntas-frecuentes" class="section">
+    <section id="preguntas-frecuentes" class="section section--alt">
       <div class="section__inner">
         <h2>Preguntas frecuentes</h2>
-        <div class="faq-list">
-          {faqs.map((faq) => (
-            <div>
-              <h3>{faq.q}</h3>
+        <div class="faq">
+          {faqs.map((faq, i) => (
+            <details open={i === 0} data-reveal>
+              <summary><h3>{faq.q}</h3></summary>
               <p>{faq.a}</p>
-            </div>
+            </details>
           ))}
         </div>
       </div>
@@ -233,17 +279,19 @@ const faqs = [
     <section id="sobre-mi" class="section">
       <div class="section__inner">
         <h2>Sobre mí</h2>
-        <div class="about-intro">
-          <Image
-            class="about-intro__foto"
-            src={foto}
-            alt="Néstor Horacio Díaz, desarrollador web"
-            width={320}
-            height={400}
-            fit="cover"
-            position="top"
-            densities={[1, 2]}
-          />
+        <div class="about-intro" data-reveal>
+          <div class="about-intro__marco">
+            <Image
+              class="about-intro__foto"
+              src={foto}
+              alt="Néstor Horacio Díaz, desarrollador web"
+              width={320}
+              height={400}
+              fit="cover"
+              position="top"
+              densities={[1, 2]}
+            />
+          </div>
           <div>
             <p class="about-intro__saludo">¡Hola! Soy Néstor.</p>
             <p>Vivo en Paso de los Toros, Uruguay, y trabajo como diseñador y desarrollador web freelance. Diseño y construyo sitios web y tiendas online rápidos, seguros y adaptados a cada negocio.</p>
@@ -252,7 +300,7 @@ const faqs = [
         </div>
         <div class="about-grid">
           {about.map((item) => (
-            <div>
+            <div data-reveal>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </div>
@@ -260,5 +308,18 @@ const faqs = [
         </div>
       </div>
     </section>
+
+    <section class="section section--alt">
+      <div class="section__inner">
+        <p class="eyebrow">Blog</p>
+        <h2>Últimos artículos</h2>
+        <div class="post-grid section__posts">
+          {recientes.map((post) => <PostCard post={post} />)}
+        </div>
+        <p class="section__more"><a class="btn btn--outline" href="/blog/">Ver todo el blog</a></p>
+      </div>
+    </section>
+
+    <Consulta />
   </main>
 </Layout>

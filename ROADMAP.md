@@ -1,6 +1,18 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-12-26, sesión 32)
+## Estado actual (2026-12-28, sesión 33) — aprobado por NH y publicado
+
+**Rediseño visual, `/marca-blanca/` ampliada y SEO técnico.** NH lo revisó en local y lo aprobó; publicado el 28/12.
+
+- Portada: hero oscuro con los proyectos reales rotando en una ventana de navegador (`Stage.astro`, con pausa), grilla de trabajos 2 + 3, tarjetas de servicios, bloque teal de tiendas, línea de pasos, preguntas desplegables y cierre con CTA. Botón flotante de WhatsApp.
+- Animaciones en `src/lib/motion.ts` y CSS, sin librerías ni estilos inline; respetan "reducir movimiento".
+- Interiores: `PageHero.astro` con migas de pan. `/marca-blanca/` suma "Cuándo te sirve", "Qué recibes", trabajos con captura y dos preguntas.
+- SEO: `Person`, catálogo de servicios, `ItemList` y `BreadcrumbList` en JSON-LD; metadatos OG completos; 404 con `noindex`; títulos con sufijo "| NH" solo si no se cortan; favicons chicos; imagen OG nueva; compresión en `.htaccess`.
+- `public/images/hero/hero-fondo.webp` quedó sin uso (se puede borrar).
+
+**Segunda vuelta (28/12).** Blog nuevo: artículo destacado, buscador y filtro por categoría, tiempo de lectura, RSS (`/rss.xml`, hecho a mano) y JSON-LD `Blog`. En el artículo: índice con h2/h3 (se arma en el navegador), compartir, ficha del autor y relacionados con portada. En el inicio: "Últimos artículos" y armador de consulta por WhatsApp (`Consulta.astro`, reemplaza el cierre fijo). Componentes compartidos `PostCard` y `CtaFinal`; luz que sigue al puntero en tarjetas (`data-spot`) e inclinación de la ventana del hero.
+
+## Estado anterior (2026-12-26, sesión 32)
 
 **Home más personal y con más peso en tiendas online**: foto de Néstor en "Sobre mí" y sección `#tiendas-online` (ver changelog). Probado en local antes de publicar.
 
@@ -92,8 +104,6 @@ Agosto y septiembre (sesiones 1 a 15): ver el resumen al final del changelog.
 
 **Plan de posicionamiento (desde la sesión 28):** semana 3 hecha el 23/12 (casos enlazados); sigue la semana 4 (local y reseñas) y, desde enero, 2 artículos por mes. Hacia el 22/12, revisar en Search Console si entraron a Google `/marca-blanca/`, `/migracion-wordpress-astro/`, `/blog/` y los 4 artículos nuevos de la sesión 26.
 
-**Actualizar el isotipo en `public/images/og/og-default.png`** (sesión 24): la imagen que se ve al compartir el sitio conserva el isotipo viejo con bisel, dentro de una placa blanca.
-
 **Pendiente activo #1: cerrar lo del servicio de tiendas online (sesión 20).** Sin constancia de que ya esté hecho:
 1. Revisar el home en producción, incluido el botón "Consultame por WhatsApp" de la tarjeta de tiendas (`PURGE` si la caché muestra la versión vieja).
 2. Pedir la reindexación en Search Console por el título nuevo (lo hace el usuario).
@@ -115,6 +125,11 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2026-12-28 (sesión 33) — Rediseño de inicio y blog, marca blanca y SEO técnico
+
+- Portada y blog rediseñados con el manual de marca, `/marca-blanca/` ampliada y SEO técnico (detalle en Estado actual).
+- Build local desde `F:` con CSS generado y sin `<style>` ni scripts inline en `dist/`.
 
 ### 2026-12-26 (sesión 32) — Foto en "Sobre mí" y sección de tiendas online
 

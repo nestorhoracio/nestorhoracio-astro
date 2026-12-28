@@ -1,0 +1,111 @@
+---
+// Escenario del hero: los trabajos reales pasan solos dentro de una ventana de
+// navegador. El avance lo marca la animación CSS de la pestaña activa, así que
+// pausar (hover, foco o botón) es solo detener la animación.
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import "../styles/stage.css";
+
+const projects = (await getCollection("portfolio")).sort((a, b) => a.data.order - b.data.order);
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+---
+
+<div class="stage" data-stage>
+  <div class="stage__tilt">
+    <div class="frame frame--stage">
+      <div class="frame__bar" aria-hidden="true">
+        <i></i><i></i><i></i>
+        <span class="frame__url" data-stage-url>{host(projects[0].data.liveUrl)}</span>
+      </div>
+      <div class="stage__screen">
+        {projects.map((p, i) => (
+          <a
+            class:list={["stage__slide", { "is-active": i === 0 }]}
+            href={`/${p.id}/`}
+            data-stage-slide
+            data-host={host(p.data.liveUrl)}
+            tabindex={i === 0 ? 0 : -1}
+            aria-hidden={i === 0 ? "false" : "true"}
+          >
+            <Image
+              src={p.data.cover}
+              alt={`Captura del sitio de ${p.data.title}`}
+              widths={[480, 720, 1080, 1440]}
+              sizes="(max-width: 980px) 92vw, 620px"
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchpriority={i === 0 ? "high" : "auto"}
+            />
+            <span class="stage__caption">Ver el caso: {p.data.title}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="stage__controls">
+    <button type="button" class="stage__pause" data-stage-pause>Pausar</button>
+    <ul class="stage__tabs">
+      {projects.map((p, i) => (
+        <li>
+          <button type="button" class:list={["stage__tab", { "is-active": i === 0 }]} data-stage-tab aria-pressed={i === 0 ? "true" : "false"}>
+            <span>{p.data.title}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script>
+  const stage = document.querySelector<HTMLElement>("[data-stage]");
+  if (stage) {
+    const slides = [...stage.querySelectorAll<HTMLAnchorElement>("[data-stage-slide]")];
+    const tabs = [...stage.querySelectorAll<HTMLButtonElement>("[data-stage-tab]")];
+    const url = stage.querySelector<HTMLElement>("[data-stage-url]");
+    const pause = stage.querySelector<HTMLButtonElement>("[data-stage-pause]");
+    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let current = 0;
+
+    const show = (next: number) => {
+      current = (next + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const on = i === current;
+        s.classList.toggle("is-active", on);
+        s.setAttribute("aria-hidden", String(!on));
+        s.tabIndex = on ? 0 : -1;
+      });
+      tabs.forEach((t, i) => {
+        t.classList.toggle("is-active", i === current);
+        t.setAttribute("aria-pressed", String(i === current));
+      });
+      if (url) url.textContent = slides[current].dataset.host ?? "";
+    };
+
+    tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+    stage.addEventListener("animationend", (e) => {
+      if ((e as AnimationEvent).animationName === "stage-progress") show(current + 1);
+    });
+
+    if (quieto) {
+      pause?.remove();
+    } else {
+      stage.classList.add("is-auto");
+      pause?.addEventListener("click", () => {
+        const paused = stage.classList.toggle("is-paused");
+        pause.textContent = paused ? "Seguir" : "Pausar";
+      });
+
+      // Inclinación suave siguiendo el puntero (solo con mouse)
+      const tilt = stage.querySelector<HTMLElement>(".stage__tilt");
+      const area = stage.closest<HTMLElement>(".hero");
+      if (tilt && area && window.matchMedia("(pointer: fine)").matches) {
+        area.addEventListener("pointermove", (e) => {
+          const r = area.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          tilt.style.transform = `rotateY(${(-7 + x * 8).toFixed(2)}deg) rotateX(${(3 - y * 6).toFixed(2)}deg)`;
+        });
+        area.addEventListener("pointerleave", () => (tilt.style.transform = ""));
+      }
+    }
+  }
+</script>

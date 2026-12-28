@@ -3,8 +3,14 @@ import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import { Image, getImage } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import { articleSchema, creativeWorkSchema } from "../lib/seo";
+import { articleSchema, creativeWorkSchema, breadcrumbSchema } from "../lib/seo";
+import PageHero from "../components/PageHero.astro";
+import PostCard from "../components/PostCard.astro";
+import CtaFinal from "../components/CtaFinal.astro";
+import { readingMinutes, fechaLarga, categoria } from "../lib/blog";
+import foto from "../assets/nestor-horacio.webp";
 import "../styles/blog.css";
+import "../styles/post-card.css";
 
 type BlogProps = { kind: "blog"; entry: CollectionEntry<"blog"> };
 type PortfolioProps = { kind: "portfolio"; entry: CollectionEntry<"portfolio"> };
@@ -25,9 +31,6 @@ export async function getStaticPaths() {
 const { kind, entry } = Astro.props as Props;
 const { Content } = await render(entry);
 
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat("es-UY", { day: "2-digit", month: "2-digit", year: "numeric" }).format(date);
-
 const related =
   kind === "blog"
     ? (await getCollection("blog"))
@@ -43,7 +46,13 @@ const related =
         .sort((a, b) => a.data.order - b.data.order)
         .slice(0, 3);
 
+const relatedPosts = kind === "blog" ? (related as CollectionEntry<"blog">[]) : [];
+const relatedWorks = kind === "portfolio" ? (related as CollectionEntry<"portfolio">[]) : [];
+
 const pageTitle = kind === "portfolio" && entry.data.seoTitle ? entry.data.seoTitle : entry.data.title;
+
+// Sufijo de marca solo si el título completo no se corta en los resultados
+const fullTitle = `${pageTitle} | NH`.length <= 65 ? `${pageTitle} | NH` : pageTitle;
 
 const description =
   kind === "blog" ? entry.data.description : entry.data.summary;
@@ -52,7 +61,13 @@ const pageURL = new URL(`/${entry.id}/`, Astro.site).toString();
 const ogImage = entry.data.cover ? await getImage({ src: entry.data.cover, width: 1200, height: 630 }) : null;
 const ogImageURL = ogImage ? new URL(ogImage.src, Astro.site).toString() : undefined;
 
-const jsonLd =
+const crumbs = [
+  kind === "blog" ? { name: "Blog", path: "/blog/" } : { name: "Portfolio", path: "/#portfolio" },
+  { name: entry.data.title, path: `/${entry.id}/` },
+];
+const host = kind === "portfolio" ? new URL(entry.data.liveUrl).hostname.replace(/^www\./, "") : "";
+
+const mainSchema =
   kind === "blog"
     ? articleSchema({
         title: entry.data.title,
@@ -67,58 +82,170 @@ const jsonLd =
         url: pageURL,
         image: ogImageURL ?? new URL("/images/logo/isotipo-full-color.png", Astro.site).toString(),
       });
+
+const enc = encodeURIComponent;
+const compartir = [
+  { nombre: "WhatsApp", href: `https://wa.me/?text=${enc(`${entry.data.title} ${pageURL}`)}` },
+  { nombre: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(pageURL)}` },
+  { nombre: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${enc(pageURL)}` },
+];
 ---
 
 <Layout
-  title={`${pageTitle} — Néstor Horacio Díaz`}
+  title={fullTitle}
   description={description}
   image={ogImageURL}
   type={kind === "blog" ? "article" : "website"}
-  jsonLd={jsonLd}
+  jsonLd={[mainSchema, breadcrumbSchema(crumbs)]}
+  imageAlt={entry.data.title}
 >
-  <main class="post-entry">
-    <h1>{entry.data.title}</h1>
+  <main id="contenido">
+    <PageHero title={entry.data.title} crumbs={crumbs}>
+      {kind === "blog" ? (
+        <p class="page-hero__meta">
+          <span>{categoria(entry.data.category)}</span>
+          <time datetime={entry.data.date.toISOString()}>{fechaLarga(entry.data.date)}</time>
+          <span>{readingMinutes(entry)} min de lectura</span>
+        </p>
+      ) : (
+        <p>{entry.data.summary}</p>
+      )}
+      {kind === "portfolio" && (
+        <p><a class="btn btn--amber" href={entry.data.liveUrl} target="_blank" rel="noopener">Ver sitio en vivo</a></p>
+      )}
+    </PageHero>
 
-    {kind === "blog" && (
-      <p class="post-entry__meta">
-        {entry.data.category} · <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
-      </p>
-    )}
+    <div class:list={["post-layout", { "post-layout--blog": kind === "blog" }]}>
+      {kind === "blog" && (
+        <aside class="post-toc" data-toc hidden>
+          <details>
+            <summary>En este artículo</summary>
+            <nav aria-label="En este artículo"><ol></ol></nav>
+          </details>
+        </aside>
+      )}
 
-    {kind === "portfolio" && <p class="post-entry__meta">{entry.data.summary}</p>}
+      <article class="post-entry">
+        {entry.data.cover && (kind === "portfolio" ? (
+          <div class="frame post-entry__cover">
+            <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">{host}</span></div>
+            <Image src={entry.data.cover} alt={`Captura del sitio de ${entry.data.title}`} widths={[480, 720, 1080, 1440]} sizes="(max-width: 760px) 92vw, 720px" loading="eager" fetchpriority="high" />
+          </div>
+        ) : (
+          <div class="post-entry__cover">
+            <Image src={entry.data.cover} alt="" widths={[480, 720, 1080]} sizes="(max-width: 760px) 92vw, 720px" loading="eager" fetchpriority="high" />
+          </div>
+        ))}
 
-    {entry.data.cover && (
-      <div class="post-entry__cover">
-        <Image src={entry.data.cover} alt="" width={960} height={440} loading="eager" fetchpriority="high" />
-      </div>
-    )}
+        <div class="post-entry__body">
+          <Content />
+        </div>
 
-    {kind === "portfolio" && (
-      <p><a class="btn" href={entry.data.liveUrl} target="_blank" rel="noopener">Ver sitio en vivo</a></p>
-    )}
+        {kind === "portfolio" && (
+          <p class="post-entry__meta"><strong>Stack tecnológico:</strong> {entry.data.stack}</p>
+        )}
 
-    <div class="post-entry__body">
-      <Content />
+        {kind === "blog" && (
+          <>
+            <div class="share">
+              <span>Compartir:</span>
+              {compartir.map((c) => <a href={c.href} target="_blank" rel="noopener nofollow">{c.nombre}</a>)}
+              <button type="button" data-copy={pageURL} hidden>Copiar enlace</button>
+            </div>
+            <div class="author">
+              <Image src={foto} alt="" width={88} height={88} fit="cover" position="top" densities={[1, 2]} />
+              <div>
+                <p class="author__name">Néstor Horacio Díaz</p>
+                <p>Diseñador y desarrollador web freelance en Uruguay. Trabajo con WordPress, Astro y tiendas WooCommerce, y también <a href="/marca-blanca/">en marca blanca para agencias</a>.</p>
+              </div>
+            </div>
+          </>
+        )}
+      </article>
     </div>
 
-    {kind === "portfolio" && (
-      <p class="post-entry__meta"><strong>Stack tecnológico:</strong> {entry.data.stack}</p>
+    {related.length > 0 && (
+      <section class="related">
+        <div class="related__inner">
+          <h2>{kind === "blog" ? "Seguí leyendo" : "Otros trabajos"}</h2>
+          {kind === "blog" ? (
+            <div class="post-grid">
+              {relatedPosts.map((post) => <PostCard post={post} />)}
+            </div>
+          ) : (
+            <div class="post-grid">
+              {relatedWorks.map((p) => (
+                <article class="post-card" data-reveal data-spot>
+                  <div class="post-card__img">
+                    <Image src={p.data.cover} alt="" widths={[360, 540, 720]} sizes="(max-width: 700px) 92vw, 350px" />
+                  </div>
+                  <div class="post-card__body">
+                    <h3><a href={`/${p.id}/`}>{p.data.title}</a></h3>
+                    <p class="post-card__desc">{p.data.summary}</p>
+                    <span class="post-card__more" aria-hidden="true">Ver el caso →</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
     )}
 
-    <aside class="post-entry__next">
-      {related.length > 0 && (
-        <>
-          <h2>{kind === "blog" ? "Seguí leyendo" : "Otros trabajos"}</h2>
-          <ul>
-            {related.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a></li>)}
-          </ul>
-        </>
-      )}
-      <h2>¿Necesitás una web?</h2>
-      <p>
-        Mirá <a href="/#diseno-web">en qué te puedo ayudar</a> o <a href="/contacto/">contame tu proyecto</a>.
-        Si tenés una agencia, también trabajo <a href="/marca-blanca/">en marca blanca</a>.
-      </p>
-    </aside>
+    <CtaFinal titulo="¿Necesitás una web?" />
   </main>
 </Layout>
+
+<script>
+  // Índice del artículo: se arma con los subtítulos y marca por dónde vas
+  const toc = document.querySelector<HTMLElement>("[data-toc]");
+  if (toc) {
+    const titulos = [...document.querySelectorAll<HTMLElement>(".post-entry__body h2, .post-entry__body h3")];
+    if (titulos.length > 2) {
+      const lista = toc.querySelector("ol")!;
+      const enlaces = titulos.map((h, i) => {
+        h.id ||= `seccion-${i + 1}`;
+        const a = document.createElement("a");
+        a.href = `#${h.id}`;
+        a.textContent = h.textContent;
+        const li = document.createElement("li");
+        li.append(a);
+        if (h.tagName === "H3" && titulos.some((t) => t.tagName === "H2")) li.className = "post-toc__sub";
+        lista.append(li);
+        return a;
+      });
+      toc.hidden = false;
+      const detalles = toc.querySelector("details")!;
+      const ancho = window.matchMedia("(min-width: 1100px)");
+      detalles.open = ancho.matches;
+      ancho.addEventListener("change", (e) => (detalles.open = e.matches));
+
+      let pendiente = false;
+      const marcar = () => {
+        pendiente = false;
+        let actual = -1;
+        titulos.forEach((h, i) => { if (h.getBoundingClientRect().top < 120) actual = i; });
+        enlaces.forEach((a, i) => a.toggleAttribute("aria-current", i === actual));
+      };
+      window.addEventListener("scroll", () => {
+        if (pendiente) return;
+        pendiente = true;
+        requestAnimationFrame(marcar);
+      }, { passive: true });
+      marcar();
+    }
+  }
+
+  const copiar = document.querySelector<HTMLButtonElement>("[data-copy]");
+  if (copiar && navigator.clipboard) {
+    copiar.hidden = false;
+    copiar.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(copiar.dataset.copy!);
+        copiar.textContent = "Enlace copiado";
+      } catch {
+        copiar.textContent = "No se pudo copiar";
+      }
+    });
+  }
+</script>

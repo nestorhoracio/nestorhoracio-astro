@@ -1,5 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { breadcrumbSchema } from "../../lib/seo";
+import PageHero from "../../components/PageHero.astro";
 import "../../styles/marca-blanca.css";
 
 const title = "Hosting y dominios para tu web en Uruguay | NH";
@@ -17,12 +19,15 @@ const providers = [
 const wa =
   "https://wa.me/59899474094?text=" +
   encodeURIComponent("Hola Néstor, quiero consultarte por hosting y dominio para mi web.");
+const crumbs = [{ name: "Hosting y dominios", path: "/hosting-y-dominios/" }];
 ---
 
-<Layout title={title} description={description}>
-  <main class="mb">
-    <h1>Hosting y dominios</h1>
-    <p class="mb__lead">Tu web necesita un nombre y un lugar donde estar. Las dos cosas van a tu nombre.</p>
+<Layout title={title} description={description} jsonLd={breadcrumbSchema(crumbs)}>
+  <main id="contenido">
+    <PageHero title="Hosting y dominios" crumbs={crumbs}>
+      <p>Tu web necesita un nombre y un lugar donde estar. Las dos cosas van a tu nombre.</p>
+    </PageHero>
+    <div class="mb">
     <p>El dominio es tu dirección en internet y el hosting es el servidor donde se guarda el sitio. Contratalos con tus datos y tu forma de pago: así son tuyos, aunque mañana cambies de desarrollador.</p>
 
     <h2>Proveedores que recomiendo</h2>
@@ -38,6 +43,7 @@ const wa =
     <div class="mb__cta">
       <p><strong>¿No sabés qué plan elegir?</strong> Contame qué web necesitás antes de contratar y lo vemos.</p>
       <a class="btn" href={wa} target="_blank" rel="noopener">Escribime por WhatsApp</a>
+    </div>
     </div>
   </main>
 </Layout>

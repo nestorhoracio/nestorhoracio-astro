@@ -1,0 +1,25 @@
+---
+import { waLink } from "../data/sitio";
+
+interface Props {
+  titulo?: string;
+  texto?: string;
+  mensaje?: string;
+}
+const {
+  titulo = "¿Tenés un proyecto en mente?",
+  texto = "Contame sobre tu negocio y lo que querés lograr.",
+  mensaje = "Hola Néstor, vi tu sitio y quiero contarte sobre mi proyecto.",
+} = Astro.props;
+---
+
+<section class="cta-final">
+  <div class="cta-final__inner" data-reveal>
+    <h2>{titulo}</h2>
+    <p>{texto}</p>
+    <div class="cta-final__botones">
+      <a class="btn btn--amber" href={waLink(mensaje)} target="_blank" rel="noopener">Escribime por WhatsApp</a>
+      <a class="btn btn--light" href="/contacto/">Usar el formulario</a>
+    </div>
+  </div>
+</section>
