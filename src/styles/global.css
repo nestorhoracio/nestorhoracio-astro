@@ -351,6 +351,14 @@ body.dark-mode :focus-visible { outline-color: var(--color-secundario); }
 }
 @media (hover: hover) { [data-spot]:hover::before { opacity: 1; } }
 
+/* El degradé del borde gira despacio. Registrado como ángulo para que interpole */
+@property --borde-angulo {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 140deg;
+}
+@keyframes borde-gira { to { --borde-angulo: 500deg; } }
+
 /* Relieve 3D: borde en degradé, canto sólido y sombra. Lo usan las tarjetas de
    trabajos y artículos y la foto. La inclinación (--rx/--ry) la pone motion.ts. */
 .relieve {
@@ -360,7 +368,8 @@ body.dark-mode :focus-visible { outline-color: var(--color-secundario); }
   border-radius: 14px;
   background:
     linear-gradient(var(--relieve-cara, var(--bg-superficie)), var(--relieve-cara, var(--bg-superficie))) padding-box,
-    linear-gradient(140deg, var(--color-secundario), var(--color-acento) 50%, var(--color-primario)) border-box;
+    linear-gradient(var(--borde-angulo), var(--color-secundario), var(--color-acento) 50%, var(--color-primario)) border-box;
+  animation: borde-gira 16s linear infinite;
   box-shadow:
     4px 5px 0 var(--relieve-canto),
     0 18px 28px -10px var(--relieve-sombra),

@@ -4,7 +4,10 @@
 .page-hero__meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 1rem; }
 
 .blog-tools { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
-.blog-tools[hidden] { display: none; }
+/* Sin JavaScript no hay con qué buscar: el lugar queda reservado solo si lo hay */
+@media (scripting: none) {
+  .blog-tools { display: none; }
+}
 .blog-tools__search { flex: 1 1 240px; max-width: 360px; }
 .blog-tools input {
   width: 100%;

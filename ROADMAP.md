@@ -1,6 +1,10 @@
 # ROADMAP.md — nestorhoracio-astro
 
-## Estado actual (2026-12-28, sesión 37) — aprobado por NH y publicado
+## Estado actual (2027-01-02, sesión 38) — aplicado en local, sin commit
+
+**Salto del buscador del blog corregido y borde con movimiento en las tarjetas** (ver changelog). Falta commit, deploy, purgar `/blog/` y volver a medir con PageSpeed.
+
+## Estado anterior (2026-12-28, sesión 37) — aprobado por NH y publicado
 
 **Portada más clara, foto en el hero y capturas en celular en los 5 casos** (ver changelog).
 
@@ -133,6 +137,11 @@ El deploy en sí ya está hecho y verificado (sesión 11, ver changelog) — pas
 9. Nota para ese momento: `scripts/fetch-wp-content.mjs`/`npm run fetch:wp` dejan de servir en cuanto WordPress se borra (usan la REST API en vivo) — no rompe nada porque los 8 posts ya están migrados a `.md`, pero conviene anotarlo como código histórico (o borrarlo) en ese momento, no antes.
 
 ## Changelog
+
+### 2027-01-02 (sesión 38) — CLS del blog y borde en movimiento
+
+- `/blog/`: el buscador ya no sale con `hidden`; su lugar queda reservado desde el primer pintado y solo se oculta sin JavaScript (`@media (scripting: none)`). CLS local a 375×812 con el script demorado: 0,109 → 0.
+- `.relieve`: el degradé del borde gira despacio (16 s por vuelta, `@property --borde-angulo`); queda quieto con "reducir movimiento". Sin medir en PageSpeed.
 
 ### 2026-12-28 (sesión 37) — Portada más clara, foto en el hero y capturas en celular
 

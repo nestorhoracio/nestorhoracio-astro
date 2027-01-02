@@ -34,7 +34,7 @@ const blogSchema = {
   <main id="contenido">
     <PageHero title="Blog" crumbs={[{ name: "Blog", path: "/blog/" }]}>
       <p class="page-hero__lead">Lo que aprendo haciendo sitios web: WordPress, Astro, tiendas online e Inteligencia Artificial, contado desde proyectos reales.</p>
-      <form class="blog-tools" role="search" data-blog-tools hidden>
+      <form class="blog-tools" role="search" data-blog-tools>
         <label class="blog-tools__search">
           <span class="sr-only">Buscar en el blog</span>
           <input type="search" placeholder="Buscar: Divi, Astro, velocidad…" autocomplete="off" data-blog-q />
@@ -87,7 +87,6 @@ const blogSchema = {
       estado.textContent = `${visibles} ${visibles === 1 ? "artículo" : "artículos"}`;
     };
 
-    form.hidden = false;
     form.addEventListener("submit", (e) => e.preventDefault());
     q.addEventListener("input", filtrar);
     botones.forEach((b) =>
